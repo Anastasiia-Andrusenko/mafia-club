@@ -22,6 +22,11 @@
   /* padding-left: 0.7rem; */
 }
 
+.logoContent {
+  display: flex;
+  align-items: center;
+}
+
 .logo_text {
   /* flex: 1; */
 }
@@ -56,6 +61,31 @@
     overscroll-behavior: contain;
     background-color: #000;
     padding-right: var(--scrollbar-comp, 0px);
+  }
+
+  /* Menu closed: stays in the DOM (crawlable links) but is not displayed.
+     The extra class outranks the elements' own display rules. */
+  .header .closedOnMobile {
+    display: none;
+  }
+
+  /* One high-contrast ring for every control on the dark header / drawer. */
+  .header a:focus-visible,
+  .header button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+
+  /* The logo link is narrower than its artwork: ring the content instead. */
+  .header .logo:focus-visible {
+    outline: none;
+  }
+
+  .header .logo:focus-visible .logoContent {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    border-radius: 0.25rem;
   }
 }
 
@@ -157,7 +187,9 @@
     transition: none;
   }
 
-  .menuButton {
+  /* Mobile-only controls. Also covers the server HTML, which renders them
+     before the viewport is known. */
+  .actions {
     display: none;
   }
 

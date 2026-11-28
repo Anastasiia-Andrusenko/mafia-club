@@ -1,11 +1,17 @@
 import css from "./LangSwitcher.module.css";
 import { useTranslation } from "@/context/LanguageContext";
 
-const LangSwitcher = () => {
+type LangSwitcherProps = {
+  className?: string;
+};
+
+const LangSwitcher = ({ className = "" }: LangSwitcherProps) => {
   const { changeLanguage, language } = useTranslation();
 
+  // aria-disabled instead of disabled: the button just pressed keeps keyboard
+  // focus rather than dropping it to <body>.
   return (
-    <ul className={css.container}>
+    <ul className={`${css.container} ${className}`}>
       <li>
         <button
           type="button"
@@ -14,7 +20,7 @@ const LangSwitcher = () => {
             changeLanguage("ua");
             console.log("Switching to UA");
           }}
-          disabled={language === "ua"}
+          aria-disabled={language === "ua"}
         >
           UA
         </button>
@@ -27,7 +33,7 @@ const LangSwitcher = () => {
             changeLanguage("ru");
             console.log("Switching to RU");
           }}
-          disabled={language === "ru"}
+          aria-disabled={language === "ru"}
         >
           RU
         </button>
