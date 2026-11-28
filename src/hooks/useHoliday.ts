@@ -14,19 +14,42 @@ import { isHolidaySeason } from "@/lib/holiday";
 
 const PREVIEW_KEY = "mdc:holiday-preview";
 
-// Local review only, compiled out of production builds: open any page of
-// `next dev` with ?holiday=on (or off) to override the date for this tab.
-const devPreview = (): boolean | null => {
-  if (process.env.NODE_ENV === "production") return null;
-  const param = new URLSearchParams(window.location.search).get("holiday");
-  if (param === "on" || param === "off") {
-    window.sessionStorage.setItem(PREVIEW_KEY, param);
+// For `next dev` and Vercel preview deployments, never the live site.
+// NEXT_PUBLIC_DEPLOY_ENV is VERCEL_ENV, inlined by next.config.mjs.
+const PREVIEW_ALLOWED =
+  process.env.NODE_ENV !== "production" ||
+  process.env.NEXT_PUBLIC_DEPLOY_ENV === "preview";
+
+// Keeps the override across in-site navigation when storage is blocked.
+let unsavedPreview: string | null = null;
+
+/**
+ * Open any page with ?holiday=on (or off) to override the date for this tab.
+ * Returns null when there is no override.
+ */
+const getPreviewOverride = (): boolean | null => {
+  if (!PREVIEW_ALLOWED) return null;
+  let value = new URLSearchParams(window.location.search).get("holiday");
+  if (value === "on" || value === "off") {
+    unsavedPreview = value;
+    try {
+      window.sessionStorage.setItem(PREVIEW_KEY, value);
+    } catch {
+      // storage blocked
+    }
+  } else {
+    value = null;
+    try {
+      value = window.sessionStorage.getItem(PREVIEW_KEY);
+    } catch {
+      // storage blocked
+    }
+    value = value ?? unsavedPreview;
   }
-  const stored = window.sessionStorage.getItem(PREVIEW_KEY);
-  return stored ? stored === "on" : null;
+  return value === null ? null : value === "on";
 };
 
-const getSeason = () => devPreview() ?? isHolidaySeason(new Date());
+const getSeason = () => getPreviewOverride() ?? isHolidaySeason(new Date());
 
 // A tab left open across the first or last day catches up when revisited.
 const subscribeSeason = (onChange: () => void) => {
@@ -65,7 +88,7 @@ export const useCandleSwitch = createStoredSwitch("mdc:holiday-candle", false);
  *   paused while a dialog or the mobile menu covers the page;
  * - `animateControls`: the same for the floating controls, which stay in view
  *   over the mobile menu and only pause under a dialog.
- * The price note is not a decoration: it only looks at the season.
+ * Prices and the price note are not decorations: they only look at the season.
  */
 export const useHolidayEffects = () => {
   const inSeason = useHolidaySeason();

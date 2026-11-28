@@ -8,6 +8,7 @@ import { IoMdMail } from "react-icons/io";
 import { FaYoutube } from "react-icons/fa";
 import { FaSquareFacebook } from "react-icons/fa6";
 import { FaTelegram } from "react-icons/fa";
+import { FaInstagram } from "react-icons/fa";
 import Overlay from "../Overlay/Overlay";
 import SantaHat from "../Holiday/SantaHat";
 import { GOOGLE_CONVERSIONS } from "@/constants/analytics";
@@ -109,6 +110,17 @@ const Footer: React.FC = () => {
                   aria-label={t.footer.facebookLabel}
                 >
                   <FaSquareFacebook aria-hidden="true" />
+                </Link>
+              </li>
+              <li className={css.social_item}>
+                <Link
+                  href="https://www.instagram.com/mafia_dream_club/"
+                  className={css.social_link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t.footer.instagramLabel}
+                >
+                  <FaInstagram aria-hidden="true" />
                 </Link>
               </li>
             </ul>

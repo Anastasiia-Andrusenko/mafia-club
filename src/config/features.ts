@@ -3,13 +3,15 @@
  */
 
 /**
- * Winter holiday theme: decorations, effects and the New Year price note. Both
- * days are inclusive ("YYYY-MM-DD") and compared with the visitor's local
- * calendar date, so the theme starts and expires without a redeploy.
+ * Winter holiday season: decorations, effects, holiday event rates and the New
+ * Year price note. Both days are inclusive ("YYYY-MM-DD") calendar dates in
+ * `timeZone`, wherever the visitor is: it runs from 00:00 on `start` to the end
+ * of `end`, and starts and expires without a redeploy.
  */
 export const HOLIDAY_SEASON = {
   start: "2026-12-01",
   end: "2027-01-15",
+  timeZone: "Europe/Kyiv",
 } as const;
 
 /**
