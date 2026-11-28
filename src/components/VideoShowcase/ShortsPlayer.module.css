@@ -1,0 +1,214 @@
+/* Backdrop and dialog box: override the shared <OverlayModal> classes. */
+.backdrop.backdrop {
+  inset: 0;
+  width: auto;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: max(0.5rem, env(safe-area-inset-top))
+    max(0.75rem, env(safe-area-inset-right))
+    max(0.5rem, env(safe-area-inset-bottom))
+    max(0.75rem, env(safe-area-inset-left));
+  background-color: rgba(0, 0, 0, 0.92);
+}
+
+.backdrop > .dialog {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+}
+
+/* Phones held upright: info and close above the video, arrows below, in
+   thumb's reach. The 9:16 frame takes whatever the two rows leave. */
+.player {
+  /* height of everything that is not the video */
+  --chrome: 9rem;
+  --frame: min(100vw - 1.5rem, (100vh - var(--chrome)) * 9 / 16);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "info info close"
+    "stage stage stage"
+    "prev . next";
+  align-items: center;
+  gap: 0.5rem;
+  width: var(--frame);
+  color: var(--foreground);
+}
+
+/* the visible height, without mobile browser toolbars */
+@supports (height: 100dvh) {
+  .player {
+    --frame: min(100vw - 1.5rem, (100dvh - var(--chrome)) * 9 / 16);
+  }
+}
+
+.info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.caption {
+  font-size: var(--font-size-sm);
+}
+
+.counter {
+  font-size: var(--font-size-xxs);
+  opacity: 0.7;
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: var(--font-size-md-lg);
+  color: var(--foreground);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.button svg {
+  color: inherit;
+}
+
+.button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.close {
+  grid-area: close;
+  justify-self: end;
+}
+
+.prev {
+  grid-area: prev;
+}
+
+.next {
+  grid-area: next;
+}
+
+.stage {
+  grid-area: stage;
+  width: var(--frame);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  /* the poster stays 1px inside: at fractional sizes it would otherwise show
+     as a sliver beside the player */
+  background: #000 center / calc(100% - 2px) calc(100% - 2px) no-repeat;
+  border-radius: var(--border-radius);
+  box-shadow: 0 0 3rem rgba(198, 17, 0, 0.3);
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.frame:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+/* Tablets and desktop: arrows beside the video, which gets nearly the full
+   height. */
+@media screen and (min-width: 768px) {
+  .player {
+    --chrome: 5rem;
+    --frame: min(
+      30rem,
+      100vw - 12rem,
+      (100vh - var(--chrome)) * 9 / 16
+    );
+    grid-template-columns: 3rem auto 3rem;
+    grid-template-areas:
+      ". info close"
+      "prev stage next";
+    column-gap: 1.5rem;
+    width: auto;
+  }
+
+  .close {
+    justify-self: center;
+  }
+}
+
+/* Phones held sideways: everything moves beside the video. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .player {
+    --chrome: 1rem;
+    --frame: min(100vw - 12rem, (100vh - var(--chrome)) * 9 / 16);
+    grid-template-columns: 7rem auto 7rem;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      "info stage close"
+      "prev stage next";
+    column-gap: 1rem;
+    width: auto;
+  }
+
+  .info,
+  .close {
+    align-self: start;
+  }
+
+  .close,
+  .next {
+    justify-self: start;
+  }
+
+  .prev {
+    justify-self: end;
+  }
+}
+
+@supports (height: 100dvh) {
+  @media screen and (min-width: 768px) {
+    .player {
+      --frame: min(
+        30rem,
+        100vw - 12rem,
+        (100dvh - var(--chrome)) * 9 / 16
+      );
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 500px) {
+    .player {
+      --frame: min(100vw - 12rem, (100dvh - var(--chrome)) * 9 / 16);
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background-color: var(--red);
+    border-color: var(--red);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

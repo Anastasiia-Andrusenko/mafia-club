@@ -210,32 +210,8 @@
   margin-block: -3.5rem 3rem;
 }
 
-.video {
-  width: 100%;
-  margin: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3rem;
-  margin-top: 2rem;
-}
-
-/* Click-to-load YouTube facade: 16:9, as wide as the column up to 560px. */
-.videoItem {
-  max-width: 560px;
-}
-
 /* ============================= Desktop  */
 @media screen and (min-width: 768px) {
-  .video {
-    justify-content: space-around;
-    flex-direction: row;
-    margin-top: 10rem;
-  }
-  .videoItem {
-    width: 560px;
-  }
-
   .hero {
     /* Full-size artwork from tablet width up; phones get hero-mobile.webp
        (828px wide, ~23 KB instead of ~55 KB). index.tsx preloads whichever

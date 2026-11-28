@@ -19,7 +19,13 @@
     "prevPhoto": "Попереднє фото",
     "nextPhoto": "Наступне фото",
     "closePhoto": "Закрити",
-    "scrollTop": "Нагору"
+    "scrollTop": "Нагору",
+    "videoPlayer": "Відеоплеєр",
+    "closeVideo": "Закрити відео",
+    "prevVideo": "Попереднє відео",
+    "nextVideo": "Наступне відео",
+    "prevVideos": "Попередні відео",
+    "nextVideos": "Наступні відео"
   },
   "homeP": {
     "title": "Гра в Мафію",
@@ -40,6 +46,14 @@
     "clients": "З нами грали",
     "videoTitle1": "Mafia Dream Club — відео про клуб (1 з 2)",
     "videoTitle2": "Mafia Dream Club — відео про клуб (2 з 2)"
+  },
+  "video": {
+    "title": "Атмосфера наших ігор",
+    "lead": "Емоції, блеф і напруга за ігровим столом — подивіться, як це відбувається насправді.",
+    "shortsTitle": "Моменти з ігор",
+    "shortKids": "Дитяча мафія",
+    "shortAtmosphere": "Атмосфера гри",
+    "shortGame": "Гра в мафію"
   },
   "table": {
     "service1": "Гангстерський корпоратив",

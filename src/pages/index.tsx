@@ -12,7 +12,7 @@ import { motion } from "framer-motion";
 import Thread from "@/components/Thread/Thread";
 import FaqSection from "@/components/FAQ/FaqSection";
 import AnimatedCounter from "@/components/common/AnimatedCounter";
-import YouTubeFacade from "@/components/YouTubeFacade/YouTubeFacade";
+import VideoShowcase from "@/components/VideoShowcase/VideoShowcase";
 import HolidayGarland from "@/components/Holiday/HolidayGarland";
 import SeasonalNotice from "@/components/Holiday/SeasonalNotice";
 // Static imports give the hashed URLs the CSS background resolves to, so the
@@ -30,11 +30,6 @@ const scrollReveal = {
   viewport: { once: true, amount: 0.2 },
   transition: { duration: 0.6, ease: "easeOut" as const },
 };
-
-const HOME_VIDEOS = [
-  { id: "tUHAoshTRQ0", titleKey: "videoTitle1" },
-  { id: "CY4_zTEm_sk", titleKey: "videoTitle2" },
-] as const;
 
 const Home: React.FC<HomeProps> = ({ imagePaths }) => {
   const { t } = useTranslation();
@@ -152,16 +147,8 @@ const Home: React.FC<HomeProps> = ({ imagePaths }) => {
       </div>
 
       <Container>
-        <motion.div className={css.video} {...scrollReveal}>
-          {HOME_VIDEOS.map(({ id, titleKey }) => (
-            <YouTubeFacade
-              key={id}
-              className={css.videoItem}
-              videoId={id}
-              title={t.homeP[titleKey]}
-              poster={`/img/video/${id}.webp`}
-            />
-          ))}
+        <motion.div {...scrollReveal}>
+          <VideoShowcase />
         </motion.div>
       </Container>
       <FaqSection />

@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslation } from "@/hooks/useTranslation";
-import { PAUSE_MUSIC_EVENT } from "@/lib/holiday";
+import {
+  PAUSE_VIDEOS_EVENT,
+  pauseYouTubeFrame,
+  silenceOtherPlayback,
+  warmUpYouTube,
+} from "@/lib/youtube";
+import YouTubeFrame from "./YouTubeFrame";
 import css from "./YouTubeFacade.module.css";
 
 type YouTubeFacadeProps = {
@@ -12,19 +18,6 @@ type YouTubeFacadeProps = {
   /** Poster image, self-hosted (public/img/video/<id>.webp, 640x360). */
   poster: string;
   className?: string;
-};
-
-const EMBED_ORIGIN = "https://www.youtube-nocookie.com";
-let preconnected = false;
-
-/** Opens the connection to the player origin a moment before the click. */
-const warmUpConnection = () => {
-  if (preconnected || typeof document === "undefined") return;
-  preconnected = true;
-  const link = document.createElement("link");
-  link.rel = "preconnect";
-  link.href = EMBED_ORIGIN;
-  document.head.appendChild(link);
 };
 
 /**
@@ -47,19 +40,24 @@ const YouTubeFacade: React.FC<YouTubeFacadeProps> = ({
     if (isPlaying) frameRef.current?.focus();
   }, [isPlaying]);
 
+  // Pause when another video on the page starts.
+  useEffect(() => {
+    if (!isPlaying) return;
+    const pause = () => pauseYouTubeFrame(frameRef.current);
+    window.addEventListener(PAUSE_VIDEOS_EVENT, pause);
+    return () => window.removeEventListener(PAUSE_VIDEOS_EVENT, pause);
+  }, [isPlaying]);
+
   const rootClass = `${css.root} ${className ?? ""}`;
 
   if (isPlaying) {
     return (
       <div className={rootClass}>
-        <iframe
+        <YouTubeFrame
           ref={frameRef}
           className={css.frame}
-          src={`${EMBED_ORIGIN}/embed/${videoId}?autoplay=1&rel=0&playsinline=1`}
+          videoId={videoId}
           title={title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
         />
       </div>
     );
@@ -79,11 +77,11 @@ const YouTubeFacade: React.FC<YouTubeFacadeProps> = ({
         type="button"
         className={css.play}
         onClick={() => {
-          window.dispatchEvent(new Event(PAUSE_MUSIC_EVENT));
+          silenceOtherPlayback();
           setIsPlaying(true);
         }}
-        onPointerEnter={warmUpConnection}
-        onFocus={warmUpConnection}
+        onPointerEnter={warmUpYouTube}
+        onFocus={warmUpYouTube}
         aria-label={`${t.a11y.playVideo}: ${title}`}
       >
         <svg

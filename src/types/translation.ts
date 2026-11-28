@@ -9,6 +9,9 @@ export interface Translation {
   homeP: {
     [key: string]: string;
   };
+  video: {
+    [key: string]: string;
+  };
   table: {
     [key: string]: string;
   };
