@@ -50,65 +50,63 @@ const NavBar: React.FC<NavBarProps> = ({ closeMenu, isDesktop }) => {
           >
             {t.nav.services}
           </Link>
-          {isDesktop && (
-            <ul className={css.submenu}>
-              <li
-                className={`${css.subLink} ${
-                  isActive("/services/vip") ? css.subCurrent : ""
-                }`}
-              >
-                <Link href="/services/vip" onClick={closeMenu}>
-                  {t.services.vip}
-                </Link>
-              </li>
-              <li
-                className={`${css.subLink} ${
-                  isActive("/services/corporate") ? css.subCurrent : ""
-                }`}
-              >
-                <Link href="/services/corporate" onClick={closeMenu}>
-                  {t.services.corporate}
-                </Link>
-              </li>
-              <li
-                className={`${css.subLink} ${
-                  isActive("/services/outdoor") ? css.subCurrent : ""
-                }`}
-              >
-                <Link href="/services/outdoor" onClick={closeMenu}>
-                  {t.services.outdoor}
-                </Link>
-              </li>
-              <li
-                className={`${css.subLink} ${
-                  isActive("/services/kids") ? css.subCurrent : ""
-                }`}
-              >
-                <Link href="/services/kids" onClick={closeMenu}>
-                  {t.services.kids}
-                </Link>
-              </li>
-              <li
-                className={`${css.subLink} ${
-                  isActive("/services/birthday") ? css.subCurrent : ""
-                }`}
-              >
-                <Link href="/services/birthday" onClick={closeMenu}>
-                  {t.services.birth}
-                </Link>
-              </li>
+          <ul className={css.submenu}>
+            <li
+              className={`${css.subLink} ${
+                isActive("/services/vip") ? css.subCurrent : ""
+              }`}
+            >
+              <Link href="/services/vip" onClick={closeMenu}>
+                {t.services.vip}
+              </Link>
+            </li>
+            <li
+              className={`${css.subLink} ${
+                isActive("/services/corporate") ? css.subCurrent : ""
+              }`}
+            >
+              <Link href="/services/corporate" onClick={closeMenu}>
+                {t.services.corporate}
+              </Link>
+            </li>
+            <li
+              className={`${css.subLink} ${
+                isActive("/services/outdoor") ? css.subCurrent : ""
+              }`}
+            >
+              <Link href="/services/outdoor" onClick={closeMenu}>
+                {t.services.outdoor}
+              </Link>
+            </li>
+            <li
+              className={`${css.subLink} ${
+                isActive("/services/kids") ? css.subCurrent : ""
+              }`}
+            >
+              <Link href="/services/kids" onClick={closeMenu}>
+                {t.services.kids}
+              </Link>
+            </li>
+            <li
+              className={`${css.subLink} ${
+                isActive("/services/birthday") ? css.subCurrent : ""
+              }`}
+            >
+              <Link href="/services/birthday" onClick={closeMenu}>
+                {t.services.birth}
+              </Link>
+            </li>
 
-              <li
-                className={`${css.subLink} ${
-                  isActive("/services/extras") ? css.subCurrent : ""
-                }`}
-              >
-                <Link href="/services/extras" onClick={closeMenu}>
-                  {t.extrasP.pageName}
-                </Link>
-              </li>
-            </ul>
-          )}
+            <li
+              className={`${css.subLink} ${
+                isActive("/services/extras") ? css.subCurrent : ""
+              }`}
+            >
+              <Link href="/services/extras" onClick={closeMenu}>
+                {t.extrasP.pageName}
+              </Link>
+            </li>
+          </ul>
         </li>
         <li>
           <Link
@@ -149,28 +147,24 @@ const NavBar: React.FC<NavBarProps> = ({ closeMenu, isDesktop }) => {
       </ul>
       <div className={css.navButtonsContainer}>
         <div className={css.buttonsIconsWrapper}>
-          {isDesktop && (
-            <Link
-              href="#footer"
-              className={css.contactHeader}
-              aria-label={t.a11y.contacts}
-            >
-              <MdContactPhone aria-hidden="true" />
-            </Link>
-          )}
-          {isDesktop && (
-            <Link
-              href="/basket"
-              className={css.basket}
-              aria-label={t.a11y.basket}
-            >
-              {cart.length > 0 ? (
-                <TfiShoppingCartFull aria-hidden="true" />
-              ) : (
-                <LuShoppingCart aria-hidden="true" />
-              )}
-            </Link>
-          )}
+          <Link
+            href="#footer"
+            className={css.contactHeader}
+            aria-label={t.a11y.contacts}
+          >
+            <MdContactPhone aria-hidden="true" />
+          </Link>
+          <Link
+            href="/basket"
+            className={css.basket}
+            aria-label={t.a11y.basket}
+          >
+            {cart.length > 0 ? (
+              <TfiShoppingCartFull aria-hidden="true" />
+            ) : (
+              <LuShoppingCart aria-hidden="true" />
+            )}
+          </Link>
         </div>
         <div className={css.mainFormBtn}>
           <Overlay />

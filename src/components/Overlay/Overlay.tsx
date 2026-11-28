@@ -141,13 +141,10 @@ const Overlay = () => {
   }, []);
 
   useEffect(() => {
-    // Only lock / unlock while this modal is open, so a closed instance (e.g.
-    // the one inside the mobile menu) never releases a lock held elsewhere.
+    // Scroll locking is handled by <OverlayModal>.
     if (!isOpen) return;
-    document.documentElement.style.overflow = "hidden";
     document.addEventListener("keydown", handleEscPress);
     return () => {
-      document.documentElement.style.overflow = "";
       document.removeEventListener("keydown", handleEscPress);
     };
   }, [isOpen]);
@@ -167,6 +164,8 @@ const Overlay = () => {
         onClose={handleClose}
         overlayClassName={css.overlayLead}
         wrapperClassName={css.wrapperLead}
+        trapFocus
+        label={t.services.formTitle}
       >
         <Container>
           <div className={css.leadPanel}>

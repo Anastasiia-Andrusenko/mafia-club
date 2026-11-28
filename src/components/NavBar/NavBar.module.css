@@ -45,7 +45,9 @@
   overflow: visible;
 }
 
-.submenu {
+/* Both are desktop-only (shown by the min-width query below). */
+.submenu,
+.buttonsIconsWrapper {
   display: none;
 }
 

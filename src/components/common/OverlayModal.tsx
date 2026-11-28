@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import css from "../Overlay/Overlay.module.css";
 import { motion, AnimatePresence } from "framer-motion";
 import { createPortal } from "react-dom";
+import { FOCUSABLE_SELECTOR, useFocusTrap } from "@/hooks/useFocusTrap";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 type Props = {
   isOpen: boolean;
@@ -10,6 +12,10 @@ type Props = {
   /** Extra classes for the backdrop / the animated wrapper (e.g. the lead form). */
   overlayClassName?: string;
   wrapperClassName?: string;
+  /** Behave as a keyboard-modal dialog: move focus in, trap it, give it back. */
+  trapFocus?: boolean;
+  /** Accessible name of the dialog (with trapFocus). */
+  label?: string;
 };
 
 const OverlayModal: React.FC<Props> = ({
@@ -18,8 +24,23 @@ const OverlayModal: React.FC<Props> = ({
   children,
   overlayClassName,
   wrapperClassName,
+  trapFocus = false,
+  label,
 }) => {
   const [mounted, setMounted] = useState(false);
+  const [dialog, setDialog] = useState<HTMLDivElement | null>(null);
+  // Null while closed, including during the exit animation.
+  const activeDialog = trapFocus && isOpen ? dialog : null;
+
+  useFocusTrap(activeDialog);
+  useScrollLock(isOpen);
+
+  useEffect(() => {
+    if (!activeDialog) return;
+    const opener = document.activeElement as HTMLElement | null;
+    activeDialog.querySelector<HTMLElement>(FOCUSABLE_SELECTOR)?.focus();
+    return () => opener?.focus();
+  }, [activeDialog]);
 
   useEffect(() => {
     setMounted(true);
@@ -38,15 +59,9 @@ const OverlayModal: React.FC<Props> = ({
       }
     };
 
-    // Only while open: a closed instance must not release a scroll lock held
-    // elsewhere (e.g. by the mobile menu).
     if (!isOpen) return;
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
     document.addEventListener("keydown", handleEscPress);
     return () => {
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
       document.removeEventListener("keydown", handleEscPress);
     };
   }, [isOpen, onClose]);
@@ -65,6 +80,10 @@ const OverlayModal: React.FC<Props> = ({
           transition={{ duration: 0.3 }}
         >
           <motion.div
+            ref={setDialog}
+            role={trapFocus ? "dialog" : undefined}
+            aria-modal={trapFocus || undefined}
+            aria-label={label}
             className={`${css.formWrapper} ${wrapperClassName ?? ""}`}
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
