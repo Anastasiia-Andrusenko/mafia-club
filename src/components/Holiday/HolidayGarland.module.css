@@ -1,0 +1,152 @@
+/* A repeating tile of three scallops: the dark wire with unlit bulbs, then six
+   lit layers that each hold two scattered bulbs. Every layer has its own
+   rhythm, so neighbouring bulbs never blink together. Only `opacity` is
+   animated, so nothing is repainted. */
+.garland {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 18px;
+  pointer-events: none;
+  /* fade out at the edges, like the hairline it hangs from */
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 14%,
+    #000 86%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 14%,
+    #000 86%,
+    transparent
+  );
+}
+
+.wire,
+.g1,
+.g2,
+.g3,
+.g4,
+.g5,
+.g6 {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: 333px 18px;
+}
+
+.wire {
+  background-image: url("/img/holiday/garland-wire.svg");
+}
+
+.g1 {
+  background-image: url("/img/holiday/garland-lit-1.svg");
+}
+
+.g2 {
+  background-image: url("/img/holiday/garland-lit-2.svg");
+}
+
+.g3 {
+  background-image: url("/img/holiday/garland-lit-3.svg");
+}
+
+.g4 {
+  background-image: url("/img/holiday/garland-lit-4.svg");
+}
+
+.g5 {
+  background-image: url("/img/holiday/garland-lit-5.svg");
+}
+
+.g6 {
+  background-image: url("/img/holiday/garland-lit-6.svg");
+}
+
+/* Unrelated durations and negative delays: out of step from the first frame. */
+.twinkle .g1 {
+  animation: twinkle-soft 2.3s ease-in-out -0.4s infinite alternate;
+}
+
+.twinkle .g2 {
+  animation: twinkle-flicker 3.7s ease-in-out -2.1s infinite alternate;
+}
+
+.twinkle .g3 {
+  animation: twinkle-soft 4.6s ease-in-out -3.3s infinite alternate;
+}
+
+.twinkle .g4 {
+  animation: twinkle-flicker 2.9s ease-in-out -1.2s infinite alternate;
+}
+
+.twinkle .g5 {
+  animation: twinkle-soft 3.2s ease-in-out -2.7s infinite alternate;
+}
+
+.twinkle .g6 {
+  animation: twinkle-flicker 5.3s ease-in-out -4.4s infinite alternate;
+}
+
+@keyframes twinkle-soft {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.25;
+  }
+}
+
+@keyframes twinkle-flicker {
+  0% {
+    opacity: 0.9;
+  }
+  28% {
+    opacity: 0.4;
+  }
+  41% {
+    opacity: 0.85;
+  }
+  63% {
+    opacity: 0.2;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.55;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .garland {
+    height: 28px;
+  }
+
+  .wire,
+  .g1,
+  .g2,
+  .g3,
+  .g4,
+  .g5,
+  .g6 {
+    background-size: 516px 28px;
+  }
+}
+
+/* Backstop for the check in useHolidayEffects: lights stay on, perfectly still. */
+@media (prefers-reduced-motion: reduce) {
+  .twinkle .g1,
+  .twinkle .g2,
+  .twinkle .g3,
+  .twinkle .g4,
+  .twinkle .g5,
+  .twinkle .g6 {
+    animation: none;
+  }
+}

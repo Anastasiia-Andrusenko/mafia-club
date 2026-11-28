@@ -3,7 +3,12 @@ import { useEffect, useRef } from "react";
 export const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-type Trap = { container: HTMLElement; onEscape: () => void };
+type Trap = {
+  container: HTMLElement;
+  onEscape: () => void;
+  /** Selector of an element outside the container that stays in the cycle. */
+  companion?: string;
+};
 
 // Active traps, innermost last. Only the last one reacts to the keyboard, so a
 // dialog opened on top of another one takes over until it closes.
@@ -27,9 +32,14 @@ const handleKeyDown = (e: KeyboardEvent) => {
   // Every Tab is moved by hand: focus can never slip past either end, and
   // links stay in the cycle in browsers that skip them by default.
   e.preventDefault();
-  const items = Array.from(
-    trap.container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-  ).filter(isReachable);
+  const roots: Element[] = [trap.container];
+  const companion = trap.companion && document.querySelector(trap.companion);
+  if (companion) roots.push(companion);
+  const items = roots
+    .flatMap((root) =>
+      Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)),
+    )
+    .filter(isReachable);
   if (!items.length) return;
 
   const current = items.indexOf(document.activeElement as HTMLElement);
@@ -46,11 +56,13 @@ const handleKeyDown = (e: KeyboardEvent) => {
 
 /**
  * Keeps Tab / Shift+Tab cycling inside `container` while it is non-null, and
- * reports Escape to `onEscape`.
+ * reports Escape to `onEscape`. A `companion` selector adds one outside
+ * element's controls to the end of the cycle.
  */
 export const useFocusTrap = (
   container: HTMLElement | null,
   onEscape?: () => void,
+  companion?: string,
 ) => {
   const escapeRef = useRef(onEscape);
 
@@ -60,7 +72,11 @@ export const useFocusTrap = (
 
   useEffect(() => {
     if (!container) return;
-    const trap: Trap = { container, onEscape: () => escapeRef.current?.() };
+    const trap: Trap = {
+      container,
+      companion,
+      onEscape: () => escapeRef.current?.(),
+    };
     traps.push(trap);
     // Capture phase: runs before the modals' own Escape listeners can change
     // which trap is on top.
@@ -73,5 +89,5 @@ export const useFocusTrap = (
         document.removeEventListener("keydown", handleKeyDown, true);
       }
     };
-  }, [container]);
+  }, [container, companion]);
 };

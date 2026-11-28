@@ -1,0 +1,41 @@
+/* A warm halo with a white-hot four-point star on top, painted once and then
+   only moved and faded. Invisible until animated. Above the header (z 10),
+   below dialogs (z 100+). */
+.spark {
+  position: fixed;
+  z-index: 30;
+  top: -10px;
+  left: -10px;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 232, 160, 0.95),
+    rgba(255, 188, 62, 0.55) 38%,
+    rgba(255, 140, 30, 0.18) 68%,
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.spark::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: #fffbea;
+  clip-path: polygon(
+    50% 0,
+    59% 41%,
+    100% 50%,
+    59% 59%,
+    50% 100%,
+    41% 59%,
+    0 50%,
+    41% 41%
+  );
+}
+
+.spark:nth-child(3n)::after {
+  background: #ffe08a;
+}

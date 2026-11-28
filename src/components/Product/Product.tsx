@@ -1,6 +1,5 @@
 // components/ProductModal.tsx
-import Image from "next/image";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import css from "./Product.module.css";
 import { LuShoppingCart } from "react-icons/lu";
 import { useTranslation } from "../../hooks/useTranslation";
@@ -9,9 +8,11 @@ import { Product } from "@/types/product";
 import { useCart } from "@/context/CartContext";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { useSwipeable } from "react-swipeable";
+import { useSwipeable, SwipeEventData } from "react-swipeable";
 import { motion } from "framer-motion";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import OverlayModal from "@/components/common/OverlayModal";
+import ProductGallery from "./ProductGallery";
 
 interface ProductModalProps {
   product: Product;
@@ -21,6 +22,11 @@ interface ProductModalProps {
   isBasket: boolean;
   onChangeProduct: (product: Product) => void;
 }
+
+// A swipe has to be this long (px) and mostly horizontal to change the product,
+// so scrolling the description with a slanted thumb never does.
+const SWIPE_MIN_X = 80;
+const SWIPE_AXIS_RATIO = 2;
 
 const getProductImages = (product: Product): string[] => {
   return [
@@ -47,153 +53,107 @@ const ProductModal: React.FC<ProductModalProps> = ({
   const { t } = useTranslation();
   const { addToCart } = useCart();
   const notify = () => toast.success(`${product.name} ${t.basket.add}`);
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
   const images = getProductImages(product);
 
-  useEffect(() => {
-    const handleEscKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
-
-    document.addEventListener("keydown", handleEscKey);
-
-    document.documentElement.style.overflow = "hidden";
-
-    return () => {
-      document.removeEventListener("keydown", handleEscKey);
-      document.documentElement.style.overflow = "auto";
-    };
-  }, [onClose]);
-
-  useEffect(() => {
-    setActiveImageIndex(0);
-  }, [product]);
-
-  const imageSwipeHandlers = useSwipeable({
-    onSwipedLeft: (e) => {
-      e.event.stopPropagation();
-      setActiveImageIndex((prev) => (prev + 1) % images.length);
-    },
-    onSwipedRight: (e) => {
-      e.event.stopPropagation();
-      setActiveImageIndex((prev) => (prev - 1 + images.length) % images.length);
-    },
-    trackMouse: true,
-  });
-
   const index = productList.findIndex((p) => p.id === product.id);
-  const lastIndex = productList.length - 1;
+  const hasSiblings = productList.length > 1;
 
-  const handlers = useSwipeable({
-    onSwipedLeft: () => {
-      const nextIndex = index === lastIndex ? 0 : index + 1;
-      onChangeProduct(productList[nextIndex]);
-    },
-    onSwipedRight: () => {
-      const prevIndex = index === 0 ? lastIndex : index - 1;
-      onChangeProduct(productList[prevIndex]);
-    },
-    trackMouse: true,
+  const showSibling = (step: 1 | -1) => {
+    const next = (index + step + productList.length) % productList.length;
+    onChangeProduct(productList[next]);
+  };
+
+  const handleSwiped = ({ dir, absX, absY, event }: SwipeEventData) => {
+    if (!hasSiblings || (dir !== "Left" && dir !== "Right")) return;
+    if (absX < SWIPE_MIN_X || absX < absY * SWIPE_AXIS_RATIO) return;
+    if ((event.target as Element).closest("[data-no-swipe]")) return;
+    // Panning a pinch-zoomed page or adjusting a text selection is not a swipe.
+    if ((window.visualViewport?.scale ?? 1) > 1.01) return;
+    if (window.getSelection()?.isCollapsed === false) return;
+    showSibling(dir === "Left" ? 1 : -1);
+  };
+
+  // Touch only (no trackMouse): a mouse drag belongs to text selection.
+  const swipeHandlers = useSwipeable({
+    onSwiped: handleSwiped,
+    swipeDuration: 600,
   });
+
+  const paragraphs = [
+    product.mainDesk,
+    product.description1,
+    product.description2,
+    product.description3,
+    product.other,
+  ].filter(Boolean);
+
+  const cardTypes = [
+    product.cartType1,
+    product.cartType2,
+    product.cartType3,
+    product.cartType4,
+    product.cartType5,
+    product.cartType6,
+    product.cartType7,
+  ].filter(Boolean);
 
   return (
-    <>
-      <motion.div
-        key={product.id}
+    <OverlayModal
+      isOpen
+      onClose={onClose}
+      overlayClassName={css.backdrop}
+      wrapperClassName={css.dialog}
+      trapFocus
+      label={product.name}
+    >
+      {/* Takes the initial focus: inside the dialog for the keyboard, without
+          drawing a ring around a button for those who opened it by mouse. */}
+      <div
         className={css.modalContent}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-        {...handlers}
+        tabIndex={-1}
+        data-autofocus
+        {...swipeHandlers}
       >
-        <div className={css.arrowHintLeft}>‹</div>
-        <div className={css.arrowHintRight}>›</div>
-        <button onClick={onClose} className={css.btnClose}>
-          <TfiClose />
+        <button
+          type="button"
+          onClick={onClose}
+          className={css.btnClose}
+          aria-label={t.a11y.closePhoto}
+        >
+          <TfiClose aria-hidden="true" />
         </button>
-        <div className={css.scrollArea}>
+        {/* Keyed: a new product starts scrolled to the top, on its 1st photo. */}
+        <motion.div
+          key={product.id}
+          className={css.scrollArea}
+          tabIndex={0}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3, ease: "easeInOut" }}
+        >
           <h2 className={css.name}>{product.name}</h2>
-          <div className={css.imgWrapper} {...imageSwipeHandlers}>
-            <Image
-              src={images[activeImageIndex] || "/img/logo.png"}
-              alt={product.name}
-              width={300}
-              height={300}
-              className={css.img}
-            />
-            {images.length > 1 && (
-              <div className={css.sliderControls}>
-                <button
-                  className={css.sliderBtn}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setActiveImageIndex(
-                      (prev) => (prev - 1 + images.length) % images.length
-                    );
-                  }}
-                >
-                  <FaChevronLeft />
-                </button>
-                <button
-                  className={css.sliderBtn}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setActiveImageIndex((prev) => (prev + 1) % images.length);
-                  }}
-                >
-                  <FaChevronRight />
-                </button>
-              </div>
-            )}
-          </div>
-          <div className={css.imageSliderDots}>
-            {images.map((_, i) => (
-              <span
-                key={i}
-                className={`${css.dot} ${
-                  i === activeImageIndex ? css.active : ""
-                }`}
-              />
-            ))}
-          </div>
+          <ProductGallery
+            images={images.length ? images : ["/img/logo.png"]}
+            alt={product.name}
+          />
 
-          <p className={css.product_desk}>{product.mainDesk}</p>
-          {product.description1 ? (
-            <p className={css.product_desk}>{product.description1}</p>
-          ) : (
-            ""
-          )}
-          {product.description2 ? (
-            <p className={css.product_desk}>{product.description2}</p>
-          ) : (
-            ""
-          )}
-          {product.description3 ? (
-            <p className={css.product_desk}>{product.description3}</p>
-          ) : (
-            ""
-          )}
-          <p className={css.product_desk}>{product.other}</p>
-          {product.cartType1 ? (
+          {paragraphs.map((text, i) => (
+            <p key={i} className={css.product_desk}>
+              {text}
+            </p>
+          ))}
+          {cardTypes.length > 0 && (
             <ul>
-              <li>{product.cartType1}</li>
-              <li>{product.cartType2}</li>
-              <li>{product.cartType3}</li>
-              <li>{product.cartType4}</li>
-              <li>{product.cartType5}</li>
-              <li>{product.cartType6}</li>
-              <li>{product.cartType7}</li>
+              {cardTypes.map((cardType, i) => (
+                <li key={i}>{cardType}</li>
+              ))}
             </ul>
-          ) : (
-            ""
           )}
           {!isBasket && (
             <div className={css.btn_list}>
               <p className={css.product_price}>{product.price} грн</p>
               <button
+                type="button"
                 className={css.btn}
                 onClick={() => {
                   addToCart(product);
@@ -201,14 +161,34 @@ const ProductModal: React.FC<ProductModalProps> = ({
                   onClose();
                 }}
               >
-                <LuShoppingCart />
+                <LuShoppingCart aria-hidden="true" />
                 {t.shopP.btnBuy}
               </button>
             </div>
           )}
-        </div>
-      </motion.div>
-    </>
+        </motion.div>
+        {hasSiblings && (
+          <div className={css.productNav}>
+            <button
+              type="button"
+              className={css.navBtn}
+              onClick={() => showSibling(-1)}
+            >
+              <FaChevronLeft aria-hidden="true" />
+              {t.shopP.prevProduct}
+            </button>
+            <button
+              type="button"
+              className={css.navBtn}
+              onClick={() => showSibling(1)}
+            >
+              {t.shopP.nextProduct}
+              <FaChevronRight aria-hidden="true" />
+            </button>
+          </div>
+        )}
+      </div>
+    </OverlayModal>
   );
 };
 

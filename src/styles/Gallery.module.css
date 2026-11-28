@@ -9,7 +9,7 @@
 }
 
 .club {
-  color: var(--red);
+  color: var(--red-ink, var(--red));
 }
 
 .break {

@@ -26,7 +26,7 @@
   font-size: 1px;
   visibility: hidden;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--red-ink, var(--red));
 }
 
 .rules_description {
@@ -107,7 +107,7 @@
 }
 
 .extra {
-  color: var(--red);
+  color: var(--red-ink, var(--red));
   text-transform: uppercase;
   font-weight: 800;
   margin-top: 20px;
@@ -144,7 +144,7 @@
   display: block;
   text-align: center;
   font-size: var(--font-size-3xl);
-  color: var(--red);
+  color: var(--red-ink, var(--red));
   margin-top: 10px;
   animation-name: moving;
   animation-duration: 2000ms;
@@ -264,7 +264,7 @@
   }
 
   .extra {
-    color: var(--red);
+    color: var(--red-ink, var(--red));
     text-transform: uppercase;
     font-weight: 800;
     margin-top: 50px;

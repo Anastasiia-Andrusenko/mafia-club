@@ -84,7 +84,7 @@
 
 .faqTitle {
   font-family: var(--font-family-secondary);
-  color: var(--red);
+  color: var(--red-ink, var(--red));
   font-size: var(--font-size-md-lg);
   margin: 0;
 }
@@ -93,7 +93,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--red);
+  color: var(--red-ink, var(--red));
   font-size: var(--font-size-3xl);
   transition: color 0.3s ease;
   display: flex;

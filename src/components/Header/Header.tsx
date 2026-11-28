@@ -4,6 +4,8 @@ import NavBar from "../NavBar/NavBar";
 import css from "./Header.module.css";
 import Image from "next/image";
 import LangSwitcher from "../LangSwitcher/LangSwitcher";
+import SantaHat from "../Holiday/SantaHat";
+import { useHolidaySeason } from "@/hooks/useHoliday";
 import { useEffect, useRef, useState } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
@@ -31,6 +33,8 @@ const Header = () => {
   // the logo, close button, drawer links and language switcher.
   const [wrapper, setWrapper] = useState<HTMLDivElement | null>(null);
   const isDrawerOpen = isMenuOpen && !isDesktop;
+  // In season the floating holiday controls stay usable over the open menu.
+  const hasHolidayControls = useHolidaySeason();
 
   // Crossing into the desktop layout always closes the mobile menu.
   useEffect(() => {
@@ -63,7 +67,7 @@ const Header = () => {
   }, [isMenuOpen]);
 
   // Declared after the effect above: it has to measure the scrollbar first.
-  useScrollLock(isMenuOpen);
+  useScrollLock(isMenuOpen, false);
 
   // Following a link closes the menu without moving focus.
   const closeMenu = () => {
@@ -81,7 +85,11 @@ const Header = () => {
     else setIsMenuOpen(true);
   };
 
-  useFocusTrap(isDrawerOpen ? wrapper : null, dismissMenu);
+  useFocusTrap(
+    isDrawerOpen ? wrapper : null,
+    dismissMenu,
+    "#holiday-dock",
+  );
 
   return (
     <header className={css.header}>
@@ -90,7 +98,9 @@ const Header = () => {
           ref={setWrapper}
           className={css.headerWrapper}
           role={isDrawerOpen ? "dialog" : undefined}
-          aria-modal={isDrawerOpen || undefined}
+          // aria-modal would hide the holiday controls from screen readers;
+          // the page itself is already inert (effect above).
+          aria-modal={(isDrawerOpen && !hasHolidayControls) || undefined}
           aria-label={isDrawerOpen ? t.a11y.menu : undefined}
         >
           <Link href="/" className={css.logo} onClick={closeMenu}>
@@ -98,13 +108,17 @@ const Header = () => {
               {/* Decorative: the brand name is right next to it. 36x44 matches the
                   real 327x398 artwork (the old 40x44 stretched it); it is above
                   the fold on every page, so never lazy-load it. */}
-              <Image
-                src="/img/logo-sm.webp"
-                alt=""
-                width={36}
-                height={44}
-                loading="eager"
-              />
+              {/* exactly the image's box, so the holiday hat lines up */}
+              <span className={css.logoMark}>
+                <Image
+                  src="/img/logo-sm.webp"
+                  alt=""
+                  width={36}
+                  height={44}
+                  loading="eager"
+                />
+                <SantaHat />
+              </span>
               <div className={css.logo_text}>
                 <p className={css.mafia}>MAFIA</p>
                 <span className={css.dream}>DREAM CLUB</span>

@@ -9,7 +9,7 @@ import Thread from "@/components/Thread/Thread";
 import path from "../../components/PhotoGallery/imagesOut.json";
 import FaqSection from "@/components/FAQ/FaqSection";
 import { useEffect, useState } from "react";
-// import { PiTreeEvergreen } from "react-icons/pi";
+import SeasonalNotice from "@/components/Holiday/SeasonalNotice";
 
 interface OutdoorProps {
   imagePaths: string[];
@@ -55,10 +55,7 @@ const OutdoorPage: React.FC<OutdoorProps> = ({ imagePaths }) => {
           <p className={css.details_players}>{t.outdoorP.details_players}</p>
           <p className={css.details_taxi}>{t.vipP.taxi}</p>
           <p className={css.details_cost}>{t.outdoorP.details_cost}</p>
-          {/* <p className={css.notification}>
-            <PiTreeEvergreen className={css.treeIcon} />{" "}
-            {t.tempMessage.notification}
-          </p> */}
+          <SeasonalNotice className={css.seasonalNotice} />
         </section>
         <Overlay />
       </Container>

@@ -6,6 +6,7 @@ import { TfiClose } from "react-icons/tfi";
 import { GrNext } from "react-icons/gr";
 import { GrPrevious } from "react-icons/gr";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 interface ModalProps {
   isOpen: boolean;
@@ -35,6 +36,8 @@ const Modal: React.FC<ModalProps> = ({
     }
   }, [currentIndex, onChangeIndex, images.length]);
 
+  useScrollLock(isOpen);
+
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -53,15 +56,8 @@ const Modal: React.FC<ModalProps> = ({
       }
     };
 
-    if (isOpen) {
-      document.documentElement.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    }
-
-    return () => {
-      document.documentElement.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
-    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose, handlePrev, handleNext]);
 
   if (!isOpen) return null;

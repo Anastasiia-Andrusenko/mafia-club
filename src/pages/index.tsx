@@ -13,6 +13,8 @@ import Thread from "@/components/Thread/Thread";
 import FaqSection from "@/components/FAQ/FaqSection";
 import AnimatedCounter from "@/components/common/AnimatedCounter";
 import YouTubeFacade from "@/components/YouTubeFacade/YouTubeFacade";
+import HolidayGarland from "@/components/Holiday/HolidayGarland";
+import SeasonalNotice from "@/components/Holiday/SeasonalNotice";
 // Static imports give the hashed URLs the CSS background resolves to, so the
 // preloads below are exactly the requests the hero will make.
 import heroDesktop from "../../public/img/hero.webp";
@@ -104,6 +106,7 @@ const Home: React.FC<HomeProps> = ({ imagePaths }) => {
         <div className={css.about}>
           <p className={css.funFact}> {t.homeP.funFact}</p>
           <div className={css.about__counter}>
+            <HolidayGarland />
             <ul className={css.about__counter_list}>
               <li className={css.item}>
                 <p className={css.counter_text}>
@@ -142,6 +145,7 @@ const Home: React.FC<HomeProps> = ({ imagePaths }) => {
         <motion.div {...scrollReveal}>
           <Table />
         </motion.div>
+        <SeasonalNotice className={css.seasonalNotice} />
       </Container>
       <div className={css.mainPageBtn}>
         <Overlay />

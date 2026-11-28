@@ -9,7 +9,7 @@ import { FaYoutube } from "react-icons/fa";
 import { FaSquareFacebook } from "react-icons/fa6";
 import { FaTelegram } from "react-icons/fa";
 import Overlay from "../Overlay/Overlay";
-import SnowContainer from "../SnowContainer/SnowContainer";
+import SantaHat from "../Holiday/SantaHat";
 import { GOOGLE_CONVERSIONS } from "@/constants/analytics";
 
 const Footer: React.FC = () => {
@@ -33,15 +33,14 @@ const Footer: React.FC = () => {
 
   return (
     <footer className={css.footer} id="footer">
-      <div className={css.mobileSnow}>
-        <SnowContainer snowflakeCount={50}>
-          <></>
-        </SnowContainer>
-      </div>
       <Container>
         <div className={css.wrapper}>
           <Link href="/" className={css.logo} aria-label={t.footer.homeLabel}>
-            <Image src="/img/logo-sm.webp" alt="" width={49} height={60} />
+            {/* exactly the image's box, so the holiday hat lines up */}
+            <span className={css.logoMark}>
+              <Image src="/img/logo-sm.webp" alt="" width={49} height={60} />
+              <SantaHat />
+            </span>
           </Link>
           <Overlay />
           <ul className={css.contacts}>

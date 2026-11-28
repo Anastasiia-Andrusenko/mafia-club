@@ -1,0 +1,97 @@
+/* A window onto the sky over the whole page: above the content, below the
+   header (z 10) and every dialog (z 100+), and transparent to clicks. */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+  /* quiet enough to read through */
+  opacity: 0.8;
+}
+
+/* Each layer starts one tile above (and, if it drifts, left of) the viewport and
+   slides by exactly that tile, so the loop is seamless. Only `transform` is
+   animated: the dots are painted once and then moved by the compositor. The
+   keyframes use literal lengths (no var()) to stay compositor-friendly. */
+.layer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  will-change: transform;
+}
+
+.far {
+  top: -250px;
+  left: 0;
+  background-image:
+    radial-gradient(circle 1.2px at 18px 32px, rgba(255, 255, 255, 0.55) 45%, transparent),
+    radial-gradient(circle 1px at 74px 171px, rgba(255, 255, 255, 0.4) 45%, transparent),
+    radial-gradient(circle 1.4px at 121px 84px, rgba(255, 255, 255, 0.5) 45%, transparent),
+    radial-gradient(circle 1px at 163px 226px, rgba(255, 255, 255, 0.45) 45%, transparent),
+    radial-gradient(circle 1.2px at 207px 19px, rgba(255, 255, 255, 0.35) 45%, transparent),
+    radial-gradient(circle 1px at 232px 137px, rgba(255, 255, 255, 0.55) 45%, transparent),
+    radial-gradient(circle 1.3px at 46px 111px, rgba(255, 255, 255, 0.3) 45%, transparent);
+  background-size: 250px 250px;
+  animation: fall-far 24s linear infinite;
+}
+
+.middle {
+  top: -570px;
+  left: -190px;
+  background-image:
+    radial-gradient(circle 1.8px at 31px 47px, rgba(255, 255, 255, 0.7) 45%, transparent),
+    radial-gradient(circle 1.6px at 142px 133px, rgba(255, 255, 255, 0.55) 45%, transparent),
+    radial-gradient(circle 2px at 77px 241px, rgba(255, 255, 255, 0.6) 45%, transparent),
+    radial-gradient(circle 1.5px at 171px 318px, rgba(255, 255, 255, 0.7) 45%, transparent),
+    radial-gradient(circle 1.9px at 22px 402px, rgba(255, 255, 255, 0.5) 45%, transparent),
+    radial-gradient(circle 1.6px at 118px 509px, rgba(255, 255, 255, 0.65) 45%, transparent);
+  background-size: 190px 570px;
+  animation: fall-middle 28s linear infinite;
+}
+
+/* Few, larger flakes. Desktop only: phones get two layers. */
+.near {
+  display: none;
+  top: -410px;
+  left: 0;
+  background-image:
+    radial-gradient(circle 2.8px at 52px 64px, rgba(255, 255, 255, 0.65) 35%, transparent),
+    radial-gradient(circle 2.4px at 289px 151px, rgba(255, 255, 255, 0.55) 35%, transparent),
+    radial-gradient(circle 3px at 173px 297px, rgba(255, 255, 255, 0.5) 35%, transparent),
+    radial-gradient(circle 2.5px at 366px 372px, rgba(255, 255, 255, 0.6) 35%, transparent);
+  background-size: 410px 410px;
+  animation: fall-near 15s linear infinite;
+}
+
+@keyframes fall-far {
+  to {
+    transform: translate3d(0, 250px, 0);
+  }
+}
+
+@keyframes fall-middle {
+  to {
+    transform: translate3d(190px, 570px, 0);
+  }
+}
+
+@keyframes fall-near {
+  to {
+    transform: translate3d(0, 410px, 0);
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .near {
+    display: block;
+  }
+}
+
+/* Backstop for the check in SkyEffects.tsx. */
+@media (prefers-reduced-motion: reduce) {
+  .sky {
+    display: none;
+  }
+}

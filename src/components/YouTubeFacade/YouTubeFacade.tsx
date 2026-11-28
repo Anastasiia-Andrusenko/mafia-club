@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslation } from "@/hooks/useTranslation";
+import { PAUSE_MUSIC_EVENT } from "@/lib/holiday";
 import css from "./YouTubeFacade.module.css";
 
 type YouTubeFacadeProps = {
@@ -77,7 +78,10 @@ const YouTubeFacade: React.FC<YouTubeFacadeProps> = ({
       <button
         type="button"
         className={css.play}
-        onClick={() => setIsPlaying(true)}
+        onClick={() => {
+          window.dispatchEvent(new Event(PAUSE_MUSIC_EVENT));
+          setIsPlaying(true);
+        }}
         onPointerEnter={warmUpConnection}
         onFocus={warmUpConnection}
         aria-label={`${t.a11y.playVideo}: ${title}`}

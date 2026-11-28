@@ -9,7 +9,6 @@ import { LuShoppingCart } from "react-icons/lu";
 import { Product } from "@/types/product";
 import Link from "next/link";
 import "react-toastify/dist/ReactToastify.css";
-import OverlayModal from "@/components/common/OverlayModal";
 import ProductCard from "@/components/Shop/ProductCard";
 import JsonLd from "@/components/Seo/JsonLd";
 import { SITE_NAME, SITE_URL } from "@/constants/site";
@@ -323,16 +322,14 @@ const Shop: React.FC = () => {
           <ScrollTopBtn />
         </ul>
         {modalProduct && (
-          <OverlayModal isOpen={true} onClose={handleCloseModal}>
-            <ProductModal
-              product={modalProduct}
-              productList={products}
-              onClose={handleCloseModal}
-              onAddToCart={handleAddToCart}
-              onChangeProduct={handleChangeProduct}
-              isBasket={false}
-            />
-          </OverlayModal>
+          <ProductModal
+            product={modalProduct}
+            productList={products}
+            onClose={handleCloseModal}
+            onAddToCart={handleAddToCart}
+            onChangeProduct={handleChangeProduct}
+            isBasket={false}
+          />
         )}
 
         <Link href="/basket" className={css.basket}>

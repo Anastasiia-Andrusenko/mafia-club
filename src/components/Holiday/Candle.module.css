@@ -1,0 +1,210 @@
+.candle {
+  position: relative;
+  width: 2.75rem;
+  height: 4rem;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+/* A soft shadow on the "table", so the candle reads over page text. */
+.candle::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.5rem -0.25rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.6) 55%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.candle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+}
+
+/* Wick tip sits at 26/64 of the box; the flame's base rests on it. */
+.flame {
+  position: absolute;
+  left: calc(50% - 0.375rem);
+  bottom: calc(100% - 1.75rem);
+  width: 0.75rem;
+  height: 1.3rem;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.flame svg,
+.smoke svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Warm glow right around the flame. */
+.halo,
+.pool {
+  position: absolute;
+  left: 50%;
+  top: 1.1rem;
+  border-radius: 50%;
+  /* clicks go to the page, not to the candle */
+  pointer-events: none;
+}
+
+.halo {
+  width: 4rem;
+  height: 4rem;
+  margin: -2rem;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 183, 77, 0.45),
+    rgba(255, 130, 30, 0.12) 60%,
+    transparent
+  );
+}
+
+/* A faint pool of light on the "table" around it. */
+.pool {
+  width: 16rem;
+  height: 16rem;
+  margin: -8rem;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 150, 45, 0.16),
+    rgba(255, 120, 30, 0.06) 55%,
+    transparent
+  );
+}
+
+/* Uneven keyframes and unrelated durations keep the flicker from looping
+   visibly. */
+.animate .flame {
+  animation: flicker 1.9s ease-in-out infinite;
+}
+
+.animate .halo {
+  animation: glow 2.7s ease-in-out infinite;
+}
+
+.animate .pool {
+  animation: glow 4.3s ease-in-out infinite;
+}
+
+.ember {
+  position: absolute;
+  left: calc(50% - 0.5rem);
+  top: 1.1rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 150, 50, 0.85),
+    rgba(255, 110, 20, 0.3) 55%,
+    transparent
+  );
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.animate .ember {
+  animation: breathe 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+
+.smoke {
+  position: absolute;
+  left: calc(50% - 0.4rem);
+  bottom: calc(100% - 1.6rem);
+  width: 0.8rem;
+  height: 1.75rem;
+  opacity: 0;
+  pointer-events: none;
+  animation: smoke 1.6s ease-out forwards;
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(-1deg);
+  }
+  18% {
+    transform: scale(0.93, 1.1) rotate(2deg);
+  }
+  37% {
+    transform: scale(1.06, 0.93) rotate(-2.5deg);
+  }
+  55% {
+    transform: scale(0.97, 1.05) rotate(1deg);
+  }
+  74% {
+    transform: scale(1.03, 0.96) rotate(-0.5deg);
+  }
+  88% {
+    transform: scale(0.95, 1.08) rotate(1.5deg);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  23% {
+    opacity: 0.72;
+  }
+  47% {
+    opacity: 0.92;
+  }
+  68% {
+    opacity: 0.64;
+  }
+  84% {
+    opacity: 0.86;
+  }
+}
+
+@keyframes smoke {
+  0% {
+    opacity: 0.8;
+    transform: translate3d(0, 0.25rem, 0) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0.25rem, -1.25rem, 0) scale(1.15);
+  }
+}
+
+/* Backstop for useHolidayEffects: a still flame. */
+@media (prefers-reduced-motion: reduce) {
+  .animate .flame,
+  .animate .halo,
+  .animate .pool,
+  .animate .ember,
+  .smoke {
+    animation: none;
+  }
+}

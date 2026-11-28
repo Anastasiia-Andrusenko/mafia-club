@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import css from "../Overlay/Overlay.module.css";
 import { motion, AnimatePresence } from "framer-motion";
 import { createPortal } from "react-dom";
@@ -38,7 +38,10 @@ const OverlayModal: React.FC<Props> = ({
   useEffect(() => {
     if (!activeDialog) return;
     const opener = document.activeElement as HTMLElement | null;
-    activeDialog.querySelector<HTMLElement>(FOCUSABLE_SELECTOR)?.focus();
+    const target =
+      activeDialog.querySelector<HTMLElement>("[data-autofocus]") ??
+      activeDialog.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
+    target?.focus();
     return () => opener?.focus();
   }, [activeDialog]);
 
@@ -46,8 +49,16 @@ const OverlayModal: React.FC<Props> = ({
     setMounted(true);
   }, []);
 
+  // A drag that starts on the content (selecting text) and is released over the
+  // backdrop also "clicks" the backdrop, so the press has to start there too.
+  const pressedBackdrop = useRef(false);
+
+  const handleOverlayMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    pressedBackdrop.current = e.target === e.currentTarget;
+  };
+
   const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.target === e.currentTarget) {
+    if (e.target === e.currentTarget && pressedBackdrop.current) {
       onClose();
     }
   };
@@ -73,6 +84,7 @@ const OverlayModal: React.FC<Props> = ({
       {isOpen && (
         <motion.div
           className={`${css.overlay} ${overlayClassName ?? ""}`}
+          onMouseDown={handleOverlayMouseDown}
           onClick={handleOverlayClick}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

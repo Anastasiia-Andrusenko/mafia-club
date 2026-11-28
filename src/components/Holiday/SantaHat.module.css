@@ -1,0 +1,9 @@
+.hat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* the tip rises above the artwork */
+  overflow: visible;
+  pointer-events: none;
+}

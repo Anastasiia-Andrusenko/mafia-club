@@ -96,6 +96,9 @@ export interface Translation {
   tempMessage: {
     [key: string]: string;
   };
+  holiday: {
+    [key: string]: string;
+  };
   validation: {
     [key: string]: string;
   };
