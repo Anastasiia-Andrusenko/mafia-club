@@ -3,6 +3,7 @@ import { notify } from "@/components/utils/notify";
 import { HOLIDAY_AUDIO_SRC } from "@/config/features";
 import { useTranslation } from "@/hooks/useTranslation";
 import { PAUSE_MUSIC_EVENT } from "@/lib/holiday";
+import { PAUSE_VIDEOS_EVENT } from "@/lib/youtube";
 import css from "./HolidayDock.module.css";
 
 const Gramophone = () => (
@@ -69,6 +70,8 @@ const MusicToggle = () => {
       audio.onpause = () => setPlaying(false);
       audioRef.current = audio;
     }
+    // one soundtrack at a time: inline videos pause as the music starts
+    window.dispatchEvent(new Event(PAUSE_VIDEOS_EVENT));
     const track = audio;
     track.play().catch((error: DOMException) => {
       if (error.name === "AbortError") return; // paused before it started
