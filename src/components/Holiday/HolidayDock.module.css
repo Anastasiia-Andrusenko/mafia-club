@@ -1,0 +1,100 @@
+/* Over the header and its full-screen mobile menu (z 10), so sound and effects
+   stay switchable there; under every dialog (z 100+). */
+.dock {
+  position: fixed;
+  z-index: 11;
+  left: max(0.75rem, env(safe-area-inset-left));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  /* a narrow column, built upwards: the master switch never moves */
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 0.375rem;
+  /* only the buttons catch clicks, not the gaps between them */
+  pointer-events: none;
+}
+
+.dock button {
+  pointer-events: auto;
+}
+
+/* Shared look of the round buttons (also used by MusicToggle). */
+.button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  font-size: 1.35rem;
+  color: var(--foreground);
+  /* solid enough to stay legible over page text */
+  background-color: rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.button svg {
+  color: inherit;
+}
+
+.button:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 12px 2px rgba(255, 255, 255, 0.25);
+}
+
+.button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Off: dimmed and struck through, so the state does not rely on colour. */
+.button[aria-pressed="false"] {
+  color: rgba(227, 227, 227, 0.6);
+}
+
+.button[aria-pressed="false"]::after {
+  content: "";
+  position: absolute;
+  width: 1.75rem;
+  height: 1px;
+  background: var(--foreground);
+  transform: rotate(-45deg);
+}
+
+/* Music rests as a plain gramophone and glows gold, with a heavier ring,
+   while it plays (no strike-through: silence is its normal state). */
+.music svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.music[aria-pressed="false"] {
+  color: var(--foreground);
+}
+
+.music[aria-pressed="false"]::after {
+  content: none;
+}
+
+.music[aria-pressed="true"] {
+  color: #ffd98a;
+  border: 2px solid #ffc254;
+  box-shadow: 0 0 10px 1px rgba(255, 180, 60, 0.5);
+}
+
+.button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media screen and (min-width: 768px) {
+  .dock {
+    left: 1.5rem;
+    bottom: 1.5rem;
+  }
+}

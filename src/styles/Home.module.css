@@ -19,7 +19,7 @@
 }
 
 .title {
-  color: var(--red);
+  color: var(--red-ink, var(--red));
   width: 60vw;
   margin: auto;
   padding-top: 8vh;
@@ -33,11 +33,15 @@
 }
 
 .slogan {
-  color: var(--red);
+  color: var(--red-ink, var(--red));
   font-size: var(--font-size-md);
   font-weight: 600;
   letter-spacing: 0.05rem;
   opacity: 0.8;
+}
+
+:global(html[data-candlelight]) .slogan {
+  opacity: 1;
 }
 
 .heroDescription {
@@ -127,6 +131,7 @@
 }
 
 .about__counter {
+  position: relative; /* anchors the holiday garland */
   /* hairlines that fade out at the edges instead of hard white rules */
   background:
     linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55) 18%, rgba(255, 255, 255, 0.55) 82%, transparent) top / 100% 1px no-repeat,
@@ -177,6 +182,11 @@
     0 2px 10px rgba(0, 0, 0, 0.6);
 }
 
+/* This off-white would turn beige under the candlelight shade. */
+:global(html[data-candlelight]) .funFact {
+  color: var(--foreground);
+}
+
 .about_title {
   text-align: center;
   margin-top: 40px;
@@ -195,32 +205,13 @@
   font-weight: 300;
 }
 
-.video {
-  width: 100%;
-  margin: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3rem;
-  margin-top: 2rem;
-}
-
-/* Click-to-load YouTube facade: 16:9, as wide as the column up to 560px. */
-.videoItem {
-  max-width: 560px;
+/* Sits in the grid's 6rem bottom margin, close to the cards it refers to. */
+.seasonalNotice {
+  margin-block: -3.5rem 3rem;
 }
 
 /* ============================= Desktop  */
 @media screen and (min-width: 768px) {
-  .video {
-    justify-content: space-around;
-    flex-direction: row;
-    margin-top: 10rem;
-  }
-  .videoItem {
-    width: 560px;
-  }
-
   .hero {
     /* Full-size artwork from tablet width up; phones get hero-mobile.webp
        (828px wide, ~23 KB instead of ~55 KB). index.tsx preloads whichever

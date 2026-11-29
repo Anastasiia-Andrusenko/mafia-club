@@ -9,7 +9,7 @@ import Thread from "@/components/Thread/Thread";
 import path from "../../components/PhotoGallery/imagesOut.json";
 import FaqSection from "@/components/FAQ/FaqSection";
 import { useEffect, useState } from "react";
-// import { PiTreeEvergreen } from "react-icons/pi";
+import SeasonalNotice from "@/components/Holiday/SeasonalNotice";
 
 interface OutdoorProps {
   imagePaths: string[];
@@ -48,17 +48,15 @@ const OutdoorPage: React.FC<OutdoorProps> = ({ imagePaths }) => {
         <section className={css.details}>
           <h2 className={css.details_title}>{t.outdoorP.details_title}</h2>
           <p className={css.text1}>1. {t.outdoorP.text1}</p>
-          <p className={css.text2}>2. {t.outdoorP.text2}</p>
-          <p className={css.text3}>3. {t.outdoorP.text3}</p>
-          <p className={css.text6}>4. {t.outdoorP.details_time}</p>
-          <p className={css.text6}>5. {t.outdoorP.extraCost}</p>
+          <p className={css.text2}>2. {t.outdoorP.hostsNotice}</p>
+          <p className={css.text3}>3. {t.outdoorP.text2}</p>
+          <p className={css.text4}>4. {t.outdoorP.text3}</p>
+          <p className={css.text6}>5. {t.outdoorP.details_time}</p>
+          <p className={css.text6}>6. {t.outdoorP.extraCost}</p>
           <p className={css.details_players}>{t.outdoorP.details_players}</p>
           <p className={css.details_taxi}>{t.vipP.taxi}</p>
           <p className={css.details_cost}>{t.outdoorP.details_cost}</p>
-          {/* <p className={css.notification}>
-            <PiTreeEvergreen className={css.treeIcon} />{" "}
-            {t.tempMessage.notification}
-          </p> */}
+          <SeasonalNotice className={css.seasonalNotice} />
         </section>
         <Overlay />
       </Container>

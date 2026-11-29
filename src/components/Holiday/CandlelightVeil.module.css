@@ -1,0 +1,55 @@
+/* Over the content, under the snow (z 8), the price note (z 8), the header
+   (z 10), the controls (z 11) and every dialog. Clicks pass straight through. */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  /* `visibility` drops it from compositing once the fade-out is done */
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 1.2s ease,
+    visibility 0s linear 1.2s;
+}
+
+.layer.lit {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* Soft light with black squares each channel: white stays white, dark reds
+   fall to near black. Weaker around the candle, so the glow reveals colour. */
+.shade {
+  mix-blend-mode: soft-light;
+  background: radial-gradient(
+    circle at 2.25rem calc(100% - 7rem),
+    rgba(0, 0, 0, 0.25),
+    rgba(0, 0, 0, 0.85) 35vmax,
+    #000 70vmax
+  );
+}
+
+/* Clear across the middle, where people read; dark towards the corners. */
+.vignette {
+  background:
+    radial-gradient(
+      circle at 2.25rem calc(100% - 7rem),
+      rgba(255, 150, 45, 0.2),
+      rgba(255, 120, 30, 0.07) 22vmax,
+      transparent 44vmax
+    ),
+    radial-gradient(
+      ellipse 75% 70% at 50% 50%,
+      transparent 76%,
+      rgba(0, 0, 0, 0.45) 94%,
+      rgba(0, 0, 0, 0.75) 112%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    transition: none;
+  }
+}

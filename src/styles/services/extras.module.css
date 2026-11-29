@@ -91,7 +91,7 @@
   font-weight: 600;
   margin-top: 1rem;
   font-size: var(--font-size-md);
-  color: var(--red);
+  color: var(--red-ink, var(--red));
 }
 
 .linkToShop {

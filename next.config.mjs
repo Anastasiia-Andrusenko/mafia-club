@@ -84,6 +84,11 @@ const nextConfig = {
   poweredByHeader: false,
   // Canonical URLs, sitemap.xml and internal links all use a trailing slash.
   trailingSlash: true,
+  env: {
+    // Lets preview deployments open the ?holiday=on review override
+    // (hooks/useHoliday.ts). Inlined at build time.
+    NEXT_PUBLIC_DEPLOY_ENV: process.env.VERCEL_ENV ?? "",
+  },
   experimental: {
     // Make sure the reviews backup is bundled with the serverless function.
     outputFileTracingIncludes: {

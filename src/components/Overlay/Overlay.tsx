@@ -18,7 +18,6 @@ import OverlayModal from "../common/OverlayModal";
 import NameInput from "./NameInput";
 import PhoneInput from "./PhoneInput";
 import CommentTextarea from "./CommentTextarea";
-import SnowContainer from "../SnowContainer/SnowContainer";
 import { GOOGLE_CONVERSIONS } from "@/constants/analytics";
 import { deliverLead } from "@/lib/leadDelivery";
 import { formatUaPhone } from "@/lib/phone";
@@ -169,11 +168,6 @@ const Overlay = () => {
       >
         <Container>
           <div className={css.leadPanel}>
-            <div className={css.snowBackground}>
-              <SnowContainer snowflakeCount={100}>
-                <></>
-              </SnowContainer>
-            </div>
             {/* Outside the scrolling <form> (its backdrop-filter would make it
                 the containing block), so the X stays reachable on short
                 windows. */}

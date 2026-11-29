@@ -1,0 +1,124 @@
+/* Moonlit silhouette just under the header. Inside the sky layer, so it never
+   blocks a click. Three boxes: the crossing (linear), the heading (mirror) and
+   the wave, which together draw a sine-shaped path. */
+.flight {
+  position: absolute;
+  top: calc(5rem + 3vh);
+  left: 0;
+  width: clamp(98px, 15.4vw, 168px);
+  color: #f3e7e4;
+  /* fainter on phones, where it has less empty sky to cross */
+  opacity: 0.55;
+  animation: fly-east 18s linear forwards;
+}
+
+.westward {
+  animation-name: fly-west;
+}
+
+.westward .heading {
+  transform: scaleX(-1);
+}
+
+/* Dips and climbs, nose tilting with the slope. */
+.wave {
+  animation: wave-low 6s linear infinite;
+}
+
+.flight svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: inherit;
+}
+
+@media screen and (min-width: 768px) {
+  .flight {
+    top: calc(5rem + 6vh);
+    opacity: 0.65;
+  }
+
+  .wave {
+    animation-name: wave-high;
+  }
+}
+
+@keyframes fly-east {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(100vw, 0, 0);
+  }
+}
+
+@keyframes fly-west {
+  from {
+    transform: translate3d(100vw, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+/* One full sine period, sampled every eighth: height follows -cos, tilt sin.
+   Phones get a shallower wave to stay between the header and the headline. */
+@keyframes wave-low {
+  0% {
+    transform: translate3d(0, -2.5vh, 0) rotate(0deg);
+  }
+  12.5% {
+    transform: translate3d(0, -1.77vh, 0) rotate(4.95deg);
+  }
+  25% {
+    transform: translate3d(0, 0, 0) rotate(7deg);
+  }
+  37.5% {
+    transform: translate3d(0, 1.77vh, 0) rotate(4.95deg);
+  }
+  50% {
+    transform: translate3d(0, 2.5vh, 0) rotate(0deg);
+  }
+  62.5% {
+    transform: translate3d(0, 1.77vh, 0) rotate(-4.95deg);
+  }
+  75% {
+    transform: translate3d(0, 0, 0) rotate(-7deg);
+  }
+  87.5% {
+    transform: translate3d(0, -1.77vh, 0) rotate(-4.95deg);
+  }
+  100% {
+    transform: translate3d(0, -2.5vh, 0) rotate(0deg);
+  }
+}
+
+@keyframes wave-high {
+  0% {
+    transform: translate3d(0, -4.5vh, 0) rotate(0deg);
+  }
+  12.5% {
+    transform: translate3d(0, -3.18vh, 0) rotate(4.95deg);
+  }
+  25% {
+    transform: translate3d(0, 0, 0) rotate(7deg);
+  }
+  37.5% {
+    transform: translate3d(0, 3.18vh, 0) rotate(4.95deg);
+  }
+  50% {
+    transform: translate3d(0, 4.5vh, 0) rotate(0deg);
+  }
+  62.5% {
+    transform: translate3d(0, 3.18vh, 0) rotate(-4.95deg);
+  }
+  75% {
+    transform: translate3d(0, 0, 0) rotate(-7deg);
+  }
+  87.5% {
+    transform: translate3d(0, -3.18vh, 0) rotate(-4.95deg);
+  }
+  100% {
+    transform: translate3d(0, -4.5vh, 0) rotate(0deg);
+  }
+}

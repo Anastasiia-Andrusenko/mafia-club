@@ -6,6 +6,7 @@ import React, {
   ReactNode,
 } from "react";
 import { Product } from "@/types/product";
+import { SHOP_PRICES } from "@/constants/pricing";
 
 interface CartContextProps {
   cart: Product[];
@@ -19,6 +20,29 @@ interface CartContextProps {
 
 const CartContext = createContext<CartContextProps | undefined>(undefined);
 
+const MAX_QUANTITY = 100; // the limit of the basket's quantity input
+
+// A saved cart can be older than the catalog or damaged: take today's prices,
+// and drop entries that are unreadable or no longer sold.
+const restoreCart = (stored: unknown): Product[] => {
+  if (!Array.isArray(stored)) return [];
+  return stored.flatMap((item: Partial<Product> | null) => {
+    if (typeof item?.id !== "number" || typeof item.name !== "string") {
+      return [];
+    }
+    const price = SHOP_PRICES[item.id];
+    if (price === undefined) return [];
+    const quantity = Math.floor(Number(item.quantity)) || 1;
+    return [
+      {
+        ...(item as Product),
+        price,
+        quantity: Math.min(MAX_QUANTITY, Math.max(1, quantity)),
+      },
+    ];
+  });
+};
+
 export const CartProvider: React.FC<{ children: ReactNode }> = ({
   children,
 }) => {
@@ -31,10 +55,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({
   useEffect(() => {
     try {
       const storedCart = localStorage.getItem("cart");
-      if (storedCart) {
-        const parsed = JSON.parse(storedCart);
-        if (Array.isArray(parsed)) setCart(parsed);
-      }
+      if (storedCart) setCart(restoreCart(JSON.parse(storedCart)));
     } catch {
       // Corrupted or unavailable storage: start with an empty cart.
     }

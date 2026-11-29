@@ -12,7 +12,6 @@ import Link from "next/link";
 import { MdOutlineSubdirectoryArrowRight } from "react-icons/md";
 import ProductModal from "@/components/Product/Product";
 import OrderForm from "@/components/OrderForm/OrderForm";
-import OverlayModal from "@/components/common/OverlayModal";
 
 interface BasketProps {
   basket: Product[];
@@ -122,16 +121,14 @@ const Basket: React.FC<BasketProps> = () => {
         ))}
       </ul>
       {modalProduct && (
-        <OverlayModal isOpen={true} onClose={handleCloseModal}>
-          <ProductModal
-            product={modalProduct}
-            productList={cart}
-            onClose={handleCloseModal}
-            onAddToCart={handleAddToCart}
-            isBasket={true}
-            onChangeProduct={handleChangeProduct}
-          />
-        </OverlayModal>
+        <ProductModal
+          product={modalProduct}
+          productList={cart}
+          onClose={handleCloseModal}
+          onAddToCart={handleAddToCart}
+          isBasket={true}
+          onChangeProduct={handleChangeProduct}
+        />
       )}
       {isEmpty ? (
         ""

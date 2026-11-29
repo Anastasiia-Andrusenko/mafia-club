@@ -33,6 +33,15 @@
     0 0 10px 4px rgba(255, 255, 255, 0.1), 0 0 5px 3px rgba(255, 255, 255, 0.2);
 }
 
+/* Holiday candlelight (the attribute is set by CandlelightVeil): warmer, whiter
+   type and a header as dark as the room. --red-ink is a brighter red for text,
+   which survives the shade; elsewhere it is unset and the brand reds apply. */
+html[data-candlelight] {
+  --foreground: #fff8ee;
+  --background: #0d0000;
+  --red-ink: #ff5440;
+}
+
 html {
   font-size: var(--font-size-md);
   line-height: 1.15;

@@ -12,6 +12,9 @@ import Script from "next/script";
 import { GOOGLE_ADS_TAG } from "@/constants/analytics";
 import Seo from "@/components/Seo/Seo";
 import SlowLoadIndicator from "@/components/SlowLoadIndicator/SlowLoadIndicator";
+import HolidayDock from "@/components/Holiday/HolidayDock";
+import SkyEffects from "@/components/Holiday/SkyEffects";
+import CandlelightVeil from "@/components/Holiday/CandlelightVeil";
 
 // Self-hosted at build time (no render-blocking Google Fonts stylesheet, no
 // third-party connections). `latin` + `cyrillic` cover every glyph used by the
@@ -73,12 +76,16 @@ export default function App({ Component, pageProps }: AppProps) {
         <CartProvider>
           <Seo />
           <Header />
+          {/* early in the tab order: the switch for everything that moves */}
+          <HolidayDock />
 
           <main id="main">
             <Component {...pageProps} />
           </main>
           <ToastContainer theme="dark" newestOnTop autoClose={3000} />
           <Footer />
+          <CandlelightVeil />
+          <SkyEffects />
           <SlowLoadIndicator />
         </CartProvider>
       </LanguageProvider>

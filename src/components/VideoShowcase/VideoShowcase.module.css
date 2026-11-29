@@ -1,0 +1,72 @@
+/* One column shared by the heading, the landscape films and the Shorts rail. */
+.showcase {
+  --gutter: 1.25rem; /* side inset on phones; the rail scrolls through it */
+  max-width: 72rem;
+  margin: 3rem auto 0;
+}
+
+.title {
+  padding-inline: var(--gutter);
+  font-size: var(--font-size-xl);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* fading red hairline, like the ones around the counters */
+.title::after {
+  content: "";
+  display: block;
+  width: min(12rem, 60%);
+  height: 1px;
+  margin: 0.75rem auto 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--red-text),
+    transparent
+  );
+}
+
+.lead {
+  max-width: 34rem;
+  margin: 0.75rem auto 0;
+  padding-inline: var(--gutter);
+  font-size: var(--font-size-sm);
+  font-weight: 300;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: minmax(0, 35rem);
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding-inline: var(--gutter);
+}
+
+.feature {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--border-radius);
+}
+
+@media screen and (min-width: 768px) {
+  .showcase {
+    --gutter: 0rem; /* the Container already pads from here up */
+    margin-top: 8rem; /* clears the scaled-up lead button above */
+  }
+
+  .title {
+    font-size: var(--font-size-xxl);
+  }
+
+  .lead {
+    font-size: var(--font-size-md-lg);
+  }
+
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 2.5rem;
+  }
+}

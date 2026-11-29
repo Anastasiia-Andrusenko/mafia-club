@@ -24,6 +24,15 @@ This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-opti
 
 ## Project notes
 
+- **Holiday season** (decorations, holiday event rates, price note) runs on the
+  dates in `src/config/features.ts`, in `Europe/Kyiv` time, with no redeploy.
+  To review it early, open any page of `next dev` or a Vercel preview
+  deployment with `?holiday=on` (`?holiday=off` to hide it); the choice is kept
+  for that browser tab. The live site ignores the parameter. For a local
+  production build, run it with `VERCEL_ENV=preview npm run build`.
+- **Prices** (services, extras, shop) live in `src/constants/pricing.ts`; locale
+  strings use placeholders such as `{vipPrice}`. Prices written inside shop
+  product descriptions are plain text in the locale files.
 - **Gallery photos** live in `public/images/<set>-large/` (full size, shown in
   the modal). The grid and the Home "Thread" strip use 640px previews from
   `public/images/<set>-thumb/`. After adding photos, run

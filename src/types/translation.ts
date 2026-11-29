@@ -9,6 +9,9 @@ export interface Translation {
   homeP: {
     [key: string]: string;
   };
+  video: {
+    [key: string]: string;
+  };
   table: {
     [key: string]: string;
   };
@@ -94,6 +97,9 @@ export interface Translation {
     [key: string]: string;
   };
   tempMessage: {
+    [key: string]: string;
+  };
+  holiday: {
     [key: string]: string;
   };
   validation: {

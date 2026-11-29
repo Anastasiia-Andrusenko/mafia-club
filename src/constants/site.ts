@@ -31,5 +31,6 @@ export const BUSINESS = {
     "https://www.youtube.com/user/MafiaDreamClub",
     "https://t.me/Khovaka",
     "https://www.facebook.com/MafiaDreamClub",
+    "https://www.instagram.com/mafia_dream_club/",
   ],
 };

@@ -9,10 +9,10 @@ import { LuShoppingCart } from "react-icons/lu";
 import { Product } from "@/types/product";
 import Link from "next/link";
 import "react-toastify/dist/ReactToastify.css";
-import OverlayModal from "@/components/common/OverlayModal";
 import ProductCard from "@/components/Shop/ProductCard";
 import JsonLd from "@/components/Seo/JsonLd";
 import { SITE_NAME, SITE_URL } from "@/constants/site";
+import { SHOP_PRICES } from "@/constants/pricing";
 const link = "/images/shop/";
 
 const Shop: React.FC = () => {
@@ -45,7 +45,7 @@ const Shop: React.FC = () => {
       description2: `${t.shopList.item1.description2}`,
       description3: `${t.shopList.item1.description3}`,
       other: `${t.shopList.item1.other}`,
-      price: 2799,
+      price: SHOP_PRICES[1],
       imageUrl1: `${link}present-pro-set-0001.webp`,
       imageUrl2: `${link}present-pro-set-0002.webp`,
       imageUrl3: `${link}present-pro-set-0003.webp`,
@@ -66,7 +66,7 @@ const Shop: React.FC = () => {
       description2: `${t.shopList.item2.description2}`,
       description3: `${t.shopList.item2.description3}`,
       other: `${t.shopList.item2.other}`,
-      price: 1199,
+      price: SHOP_PRICES[2],
       imageUrl1: `${link}present-set-0001.webp`,
       imageUrl2: `${link}present-set-0002.webp`,
       imageUrl3: `${link}present-set-0003.webp`,
@@ -86,7 +86,7 @@ const Shop: React.FC = () => {
       description2: `${t.shopList.item3.description2}`,
       description3: `${t.shopList.item3.description3}`,
       other: `${t.shopList.item3.other}`,
-      price: 2499,
+      price: SHOP_PRICES[3],
       imageUrl1: `${link}pro-set-0001.webp`,
       imageUrl2: `${link}pro-set-0002.webp`,
       imageUrl3: `${link}pro-set-0003.webp`,
@@ -105,7 +105,7 @@ const Shop: React.FC = () => {
       description2: `${t.shopList.item4.description2}`,
       description3: `${t.shopList.item4.description3}`,
       other: `${t.shopList.item4.other}`,
-      price: 849,
+      price: SHOP_PRICES[4],
       imageUrl1: `${link}set-00001.webp`,
       imageUrl2: `${link}set-00002.webp`,
       imageUrl3: `${link}set-00003.webp`,
@@ -120,7 +120,7 @@ const Shop: React.FC = () => {
       mainDesk: `${t.shopList.item5.mainDesk}`,
       description1: `${t.shopList.item5.description1}`,
       other: `${t.shopList.item5.other}`,
-      price: 799,
+      price: SHOP_PRICES[5],
       imageUrl1: `${link}br-mask-0001.webp`,
       imageUrl2: `${link}br-mask-0002.webp`,
       imageUrl3: `${link}br-mask-0003.webp`,
@@ -133,7 +133,7 @@ const Shop: React.FC = () => {
       description1: `${t.shopList.item7.description1}`,
       description2: `${t.shopList.item7.description2}`,
       other: `${t.shopList.item7.other}`,
-      price: 249,
+      price: SHOP_PRICES[6],
       imageUrl1: `${link}carts-0001.webp`,
       imageUrl2: `${link}carts-0002.webp`,
       imageUrl3: `${link}carts-0003.webp`,
@@ -158,7 +158,7 @@ const Shop: React.FC = () => {
       description1: `${t.shopList.item6.description1}`,
       description2: `${t.shopList.item6.description2}`,
       other: `${t.shopList.item6.other}`,
-      price: 450,
+      price: SHOP_PRICES[7],
       imageUrl1: `${link}mask-00001.webp`,
       imageUrl2: `${link}mask-00002.webp`,
       quantity: 1,
@@ -169,7 +169,7 @@ const Shop: React.FC = () => {
       mainDesk: `${t.shopList.item8.mainDesk}`,
       description1: `${t.shopList.item8.description1}`,
       other: `${t.shopList.item8.other}`,
-      price: 249,
+      price: SHOP_PRICES[8],
       imageUrl1: `${link}shop_item_00027.webp`,
       quantity: 1,
     },
@@ -179,7 +179,7 @@ const Shop: React.FC = () => {
       mainDesk: `${t.shopList.item9.mainDesk}`,
       description1: `${t.shopList.item9.description1}`,
       other: `${t.shopList.item9.other}`,
-      price: 1900,
+      price: SHOP_PRICES[9],
       imageUrl1: `${link}pro-n-00001.webp`,
       imageUrl2: `${link}pro-n-00002.webp`,
       imageUrl3: `${link}pro-n-00003.webp`,
@@ -192,7 +192,7 @@ const Shop: React.FC = () => {
       mainDesk: `${t.shopList.item10.mainDesk}`,
       description1: `${t.shopList.item10.description1}`,
       other: `${t.shopList.item10.other}`,
-      price: 250,
+      price: SHOP_PRICES[10],
       imageUrl1: `${link}m-hat-00001.webp`,
       imageUrl2: `${link}m-hat-00002.webp`,
       imageUrl3: `${link}m-hat-00003.webp`,
@@ -206,7 +206,7 @@ const Shop: React.FC = () => {
       description1: `${t.shopList.item11.description1}`,
       description2: `${t.shopList.item11.description2}`,
       other: `${t.shopList.item11.other}`,
-      price: 150,
+      price: SHOP_PRICES[11],
       imageUrl1: `${link}w-hat-00002.webp`,
       imageUrl2: `${link}w-hat-00001.webp`,
       quantity: 1,
@@ -216,7 +216,7 @@ const Shop: React.FC = () => {
       name: `${t.shopList.item12.name}`,
       mainDesk: `${t.shopList.item12.mainDesk}`,
       other: `${t.shopList.item12.other}`,
-      price: 100,
+      price: SHOP_PRICES[12],
       imageUrl1: `${link}sh-gl-00002.webp`,
       imageUrl2: `${link}sh-gl-00001.webp`,
       quantity: 1,
@@ -226,7 +226,7 @@ const Shop: React.FC = () => {
       name: `${t.shopList.item13.name}`,
       mainDesk: `${t.shopList.item13.mainDesk}`,
       other: `${t.shopList.item13.other}`,
-      price: 130,
+      price: SHOP_PRICES[13],
       imageUrl1: `${link}long-gl.webp`,
       quantity: 1,
     },
@@ -235,7 +235,7 @@ const Shop: React.FC = () => {
       name: `${t.shopList.item14.name}`,
       mainDesk: `${t.shopList.item14.mainDesk}`,
       other: `${t.shopList.item14.other}`,
-      price: 150,
+      price: SHOP_PRICES[14],
       imageUrl1: `${link}boa-00004.webp`,
       imageUrl2: `${link}boa-00003.webp`,
       imageUrl3: `${link}boa-00002.webp`,
@@ -247,7 +247,7 @@ const Shop: React.FC = () => {
       name: `${t.shopList.item15.name}`,
       mainDesk: `${t.shopList.item15.mainDesk}`,
       other: `${t.shopList.item15.other}`,
-      price: 80,
+      price: SHOP_PRICES[15],
       imageUrl1: `${link}moutp-00001.webp`,
       imageUrl2: `${link}moutp-00002.webp`,
       quantity: 1,
@@ -257,7 +257,7 @@ const Shop: React.FC = () => {
       name: `${t.shopList.item16.name}`,
       mainDesk: `${t.shopList.item16.mainDesk}`,
       other: `${t.shopList.item16.other}`,
-      price: 100,
+      price: SHOP_PRICES[16],
       imageUrl1: `${link}shop_item_00003.webp`,
       quantity: 1,
     },
@@ -266,7 +266,7 @@ const Shop: React.FC = () => {
       name: `${t.shopList.item17.name}`,
       mainDesk: `${t.shopList.item17.mainDesk}`,
       other: `${t.shopList.item17.other}`,
-      price: 120,
+      price: SHOP_PRICES[17],
       imageUrl1: `${link}mustache.webp`,
       quantity: 1,
     },
@@ -275,7 +275,7 @@ const Shop: React.FC = () => {
       name: `${t.shopList.item18.name}`,
       mainDesk: `${t.shopList.item18.mainDesk}`,
       other: `${t.shopList.item18.other}`,
-      price: 150,
+      price: SHOP_PRICES[18],
       imageUrl1: `${link}shop_item_00031.webp`,
       quantity: 1,
     },
@@ -323,16 +323,14 @@ const Shop: React.FC = () => {
           <ScrollTopBtn />
         </ul>
         {modalProduct && (
-          <OverlayModal isOpen={true} onClose={handleCloseModal}>
-            <ProductModal
-              product={modalProduct}
-              productList={products}
-              onClose={handleCloseModal}
-              onAddToCart={handleAddToCart}
-              onChangeProduct={handleChangeProduct}
-              isBasket={false}
-            />
-          </OverlayModal>
+          <ProductModal
+            product={modalProduct}
+            productList={products}
+            onClose={handleCloseModal}
+            onAddToCart={handleAddToCart}
+            onChangeProduct={handleChangeProduct}
+            isBasket={false}
+          />
         )}
 
         <Link href="/basket" className={css.basket}>
