@@ -6,8 +6,8 @@ import ShortsRail from "./ShortsRail";
 import css from "./VideoShowcase.module.css";
 
 /**
- * The club on video: the landscape films up front, the vertical Shorts in a
- * swipeable rail below. Only posters are loaded until a visitor presses play.
+ * The club on video: the vertical Shorts in a swipeable rail up front, the
+ * landscape films below. Only posters are loaded until a visitor presses play.
  */
 const VideoShowcase = () => {
   const { t } = useTranslation();
@@ -18,6 +18,7 @@ const VideoShowcase = () => {
         {t.video.title}
       </h2>
       <p className={css.lead}>{t.video.lead}</p>
+      <ShortsRail />
       <div className={css.features}>
         {HOME_VIDEOS.map(({ id, titleKey }) => (
           <YouTubeFacade
@@ -29,7 +30,6 @@ const VideoShowcase = () => {
           />
         ))}
       </div>
-      <ShortsRail />
     </section>
   );
 };

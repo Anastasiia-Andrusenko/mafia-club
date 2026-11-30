@@ -1,24 +1,13 @@
 .shorts {
-  margin-top: 2.5rem;
-}
-
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-inline: var(--gutter);
-}
-
-.title {
-  font-size: var(--font-size-md-lg);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  margin-top: 1.25rem;
 }
 
 .arrows {
   display: flex;
-  gap: 0.5rem;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+  padding-inline: var(--gutter);
 }
 
 .arrow {
@@ -52,7 +41,6 @@
   /* the next card always peeks in, which says "swipe me" */
   grid-auto-columns: min(62vw, 15rem);
   gap: var(--gap);
-  margin-top: 0.5rem;
   /* vertical room for the focus ring, which the scroller would clip */
   padding: 0.5rem var(--gutter);
   overflow-x: auto;
@@ -194,17 +182,17 @@
 
 @media screen and (min-width: 768px) {
   .shorts {
-    margin-top: 4rem;
-  }
-
-  .title {
-    font-size: var(--font-size-xl);
+    margin-top: 1.5rem;
   }
 
   /* whole cards only: the arrows page through them */
   .track {
     --gap: 1rem;
     grid-auto-columns: calc((100% - 3 * var(--gap)) / 4);
+    /* no side gutter here, so bleed just enough to keep the focus ring whole */
+    margin-inline: -0.25rem;
+    padding-inline: 0.25rem;
+    scroll-padding-inline: 0.25rem;
   }
 
   .progress {
