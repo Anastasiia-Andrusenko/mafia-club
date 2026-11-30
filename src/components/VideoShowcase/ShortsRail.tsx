@@ -96,34 +96,33 @@ const ShortsRail = () => {
 
   return (
     <div className={css.shorts}>
-      <div className={css.header}>
-        <h3 id="shorts-title" className={css.title}>
-          {t.video.shortsTitle}
-        </h3>
-        <div className={css.arrows}>
-          {/* aria-disabled, not disabled: focus stays put at either end */}
-          <button
-            type="button"
-            className={css.arrow}
-            onClick={() => page(-1)}
-            aria-disabled={edges.start}
-            aria-label={t.a11y.prevVideos}
-          >
-            <FaChevronLeft aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className={css.arrow}
-            onClick={() => page(1)}
-            aria-disabled={edges.end}
-            aria-label={t.a11y.nextVideos}
-          >
-            <FaChevronRight aria-hidden="true" />
-          </button>
-        </div>
+      <div className={css.arrows}>
+        {/* aria-disabled, not disabled: focus stays put at either end */}
+        <button
+          type="button"
+          className={css.arrow}
+          onClick={() => page(-1)}
+          aria-disabled={edges.start}
+          aria-label={t.a11y.prevVideos}
+        >
+          <FaChevronLeft aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className={css.arrow}
+          onClick={() => page(1)}
+          aria-disabled={edges.end}
+          aria-label={t.a11y.nextVideos}
+        >
+          <FaChevronRight aria-hidden="true" />
+        </button>
       </div>
 
-      <ul ref={trackRef} className={css.track} aria-labelledby="shorts-title">
+      <ul
+        ref={trackRef}
+        className={css.track}
+        aria-label={t.video.shortsTitle}
+      >
         {videos.map(({ id, caption }, index) => (
           <li key={id} className={css.item}>
             <button

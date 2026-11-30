@@ -53,7 +53,12 @@
     "shortsTitle": "Моменты с игр",
     "shortKids": "Детская мафия",
     "shortAtmosphere": "Атмосфера игры",
-    "shortGame": "Игра в мафию"
+    "shortGame": "Игра в мафию",
+    "shortBirthday": "Мафия на день рождения",
+    "shortAwayCountryside": "Выездная мафия за городом",
+    "shortOffice": "Мафия в офисе",
+    "shortNature": "Мафия на природе",
+    "shortCountryside": "Мафия за городом"
   },
   "table": {
     "service1": "Гангстерский корпоратив",

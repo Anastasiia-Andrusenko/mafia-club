@@ -45,6 +45,8 @@
 
 @media screen and (min-width: 768px) {
   .notice {
+    max-width: calc(100% - 2rem);
+    white-space: nowrap;
     gap: 1.25rem;
     padding: 1rem 1.75rem;
     font-size: var(--font-size-md);
