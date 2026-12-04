@@ -9,7 +9,9 @@ import Footer from "@/components/Footer/Footer";
 import { ToastContainer } from "react-toastify";
 import "@/styles/animations.css";
 import Script from "next/script";
-import { GOOGLE_ADS_TAG } from "@/constants/analytics";
+import { useEffect } from "react";
+import { GA4_MEASUREMENT_ID, GOOGLE_ADS_TAG } from "@/constants/analytics";
+import { captureAttribution } from "@/lib/attribution";
 import Seo from "@/components/Seo/Seo";
 import SlowLoadIndicator from "@/components/SlowLoadIndicator/SlowLoadIndicator";
 import HolidayDock from "@/components/Holiday/HolidayDock";
@@ -37,6 +39,12 @@ const spectralSC = Spectral_SC({
 });
 
 export default function App({ Component, pageProps }: AppProps) {
+  // Record where this visitor came from (gclid / utm / referrer / landing
+  // page) once per page load, before any client-side navigation happens.
+  useEffect(() => {
+    captureAttribution();
+  }, []);
+
   return (
     <>
       {/* Font families as global custom properties on :root, so they also
@@ -58,7 +66,12 @@ export default function App({ Component, pageProps }: AppProps) {
         src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_TAG}`}
       />
 
-      {/* DataLayer and Google Ads initialization */}
+      {/* DataLayer, Google Ads and GA4 initialization: ONE gtag.js loader
+          serves both destinations. GA4 page_view: the initial one comes from
+          this config call; Next.js client-side navigations are picked up by
+          GA4 Enhanced Measurement ("page changes based on browser history
+          events", on by default). Do NOT add a manual router page_view on
+          top of that - it would double-count. */}
       <Script
         id="gtag-init"
         strategy="afterInteractive"
@@ -68,6 +81,7 @@ export default function App({ Component, pageProps }: AppProps) {
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', '${GOOGLE_ADS_TAG}');
+            gtag('config', '${GA4_MEASUREMENT_ID}');
           `,
         }}
       />

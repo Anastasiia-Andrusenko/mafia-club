@@ -10,9 +10,22 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useScrollLock } from "@/hooks/useScrollLock";
 import { deliverLead } from "@/lib/leadDelivery";
+import { trackShopPurchase } from "@/lib/analytics";
+import {
+  appendAttributionToTelegram,
+  formatAttributionPlain,
+} from "@/lib/attribution";
 import { formatUaPhone } from "@/lib/phone";
 import { escapeMarkdown, telLink } from "@/lib/telegram";
 import { validateName, validatePhone } from "../utils/validateOverlayForm";
+
+/** Short, unique-enough order id shared by GA4, Telegram and e-mail, e.g. MD-20261204-K3F9QX. */
+const createOrderId = (): string => {
+  const now = new Date();
+  const date = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+  const rand = Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, "0");
+  return `MD-${date}-${rand}`;
+};
 
 interface OrderFormProps {
   onBack: () => void;
@@ -51,35 +64,56 @@ const OrderForm: React.FC<OrderFormProps> = ({ onBack }) => {
     setIsSubmitting(true);
 
     try {
+      // Snapshot the order: the cart is cleared after a successful submit.
+      const orderItems = cart.map(({ id, name, price, quantity }) => ({
+        id,
+        name,
+        price,
+        quantity,
+      }));
+      const orderTotal = total;
+      const orderId = createOrderId();
+
       const templateParams = {
+        order_id: orderId,
         name: name.trim(),
         phone: phone.trim(),
         message: cart
           .map((item) => `${item.quantity} × ${item.name}`)
           .join("\n"),
-        total: total,
+        total: orderTotal,
+        // Traffic source block; usable in the EmailJS template as {{source}}.
+        source: formatAttributionPlain(),
       };
 
       const messageForTelegram = `
 🛒 *ХОЧУТЬ ПРИДБАТИ:*
+🧾 *Замовлення №:* ${escapeMarkdown(orderId)}
 👤 *Імʼя:* ${escapeMarkdown(templateParams.name)}
 📞 *Телефон:* [${escapeMarkdown(templateParams.phone)}](${telLink(templateParams.phone)})
 🛍️ *Замовлення:*
 ${escapeMarkdown(templateParams.message)}
-💵 *Разом:* ${templateParams.total} грн
+💵 *Разом:* ${escapeMarkdown(String(templateParams.total))} грн
 `.trim();
 
       // EmailJS and Telegram are independent: one failing must not lose the order.
       const result = await deliverLead({
         templateId: "template_0zj9rl8",
         templateParams,
-        telegramMessage: messageForTelegram,
+        telegramMessage: appendAttributionToTelegram(messageForTelegram),
       });
 
       if (!result.ok) {
         toast.error(t.validation.sendFailed);
         return;
       }
+
+      // Confirmed shop order: GA4 purchase only (NOT the Ads lead conversion).
+      trackShopPurchase({
+        transactionId: orderId,
+        value: orderTotal,
+        items: orderItems,
+      });
 
       notify(templateParams.name);
       setName("");

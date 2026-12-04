@@ -78,6 +78,8 @@ export default async function handler(
           chat_id: TELEGRAM_CHAT_ID,
           text: message,
           parse_mode: "MarkdownV2",
+          // The source block contains URLs (referrer); no preview cards.
+          link_preview_options: { is_disabled: true },
         }),
         signal: AbortSignal.timeout(TELEGRAM_TIMEOUT_MS),
       },

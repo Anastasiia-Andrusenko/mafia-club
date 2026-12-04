@@ -22,8 +22,9 @@ const mediaCacheHeaders = [
 // inline scripts (the gtag bootstrap in _app.tsx, Next's own bootstrap) need
 // 'unsafe-inline'. Everything else is pinned to the origins the site really
 // talks to:
-//   - Google Ads / gtag: gtag.js + its conversion / remarketing beacons
-//     (googletagmanager, googleadservices, doubleclick, google.com[.ua])
+//   - Google Ads + GA4 / gtag: gtag.js + its conversion / remarketing / GA4
+//     beacons (googletagmanager, googleadservices, doubleclick,
+//     google.com[.ua], *.google-analytics.com, *.analytics.google.com)
 //   - EmailJS: api.emailjs.com (lead delivery)
 //   - YouTube: click-to-load facade embeds youtube-nocookie.com
 // Trusted Types is intentionally not enabled: gtag.js and Next 14 write to

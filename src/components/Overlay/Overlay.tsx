@@ -18,7 +18,11 @@ import OverlayModal from "../common/OverlayModal";
 import NameInput from "./NameInput";
 import PhoneInput from "./PhoneInput";
 import CommentTextarea from "./CommentTextarea";
-import { GOOGLE_CONVERSIONS } from "@/constants/analytics";
+import { trackLeadFormOpen, trackLeadSuccess } from "@/lib/analytics";
+import {
+  appendAttributionToTelegram,
+  formatAttributionPlain,
+} from "@/lib/attribution";
 import { deliverLead } from "@/lib/leadDelivery";
 import { formatUaPhone } from "@/lib/phone";
 import { escapeMarkdown, telLink } from "@/lib/telegram";
@@ -55,6 +59,8 @@ const Overlay = () => {
         phone: phone.trim(),
         services: services.join(", "),
         comment: comment.trim(),
+        // Traffic source block; usable in the EmailJS template as {{source}}.
+        source: formatAttributionPlain(),
       };
 
       const messageForTelegram = `
@@ -69,7 +75,7 @@ const Overlay = () => {
       const result = await deliverLead({
         templateId: "template_5etqtqn",
         templateParams,
-        telegramMessage: messageForTelegram,
+        telegramMessage: appendAttributionToTelegram(messageForTelegram),
       });
 
       if (!result.ok) {
@@ -79,20 +85,9 @@ const Overlay = () => {
 
       notify(true, `${templateParams.name}, ${t.validation.leadSuccess}`);
 
-      if (typeof window !== "undefined" && window.gtag) {
-        window.gtag("event", "conversion", {
-          send_to: `${GOOGLE_CONVERSIONS.LEAD_SUCCESS}`,
-          event_callback: function () {
-            console.log(
-              "✅ [Analytics Debug] Conversion event sent to Google Ads",
-            );
-          },
-        });
-      } else {
-        console.warn(
-          "❌ [Analytics Debug] gtag is not defined. Conversion event not sent.",
-        );
-      }
+      // Only here: at least one channel confirmed the lead. Ads conversion +
+      // GA4 generate_lead, no personal data. Never throws.
+      trackLeadSuccess({ services });
 
       resetForm();
       setIsOpen(false);
@@ -126,13 +121,7 @@ const Overlay = () => {
 
   const handleOpen = () => {
     setIsOpen(true);
-
-    if (typeof window !== "undefined" && window.gtag) {
-      window.gtag("event", "form_open", {
-        event_category: "engagement",
-        event_label: "Overlay Order Form Opened",
-      });
-    }
+    trackLeadFormOpen();
   };
 
   const handleClose = useCallback(() => {

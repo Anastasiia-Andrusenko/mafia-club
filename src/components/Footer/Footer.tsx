@@ -11,26 +11,14 @@ import { FaTelegram } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa";
 import Overlay from "../Overlay/Overlay";
 import SantaHat from "../Holiday/SantaHat";
-import { GOOGLE_CONVERSIONS } from "@/constants/analytics";
+import { trackContactClick } from "@/lib/analytics";
 
 const Footer: React.FC = () => {
   const { t } = useTranslation();
 
-  const handlePhoneClick = () => {
-    if (typeof window !== "undefined" && window.gtag) {
-      window.gtag("event", "conversion", {
-        send_to: `${GOOGLE_CONVERSIONS.PHONE_CLICK}`,
-      });
-    }
-  };
-
-  const handleTelegramClick = () => {
-    if (typeof window !== "undefined" && window.gtag) {
-      window.gtag("event", "conversion", {
-        send_to: `${GOOGLE_CONVERSIONS.TELEGRAM_CLICK}`,
-      });
-    }
-  };
+  // Fire-and-forget; the link navigates normally even if analytics is blocked.
+  const handlePhoneClick = () => trackContactClick("phone");
+  const handleTelegramClick = () => trackContactClick("telegram");
 
   return (
     <footer className={css.footer} id="footer">
